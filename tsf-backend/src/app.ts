@@ -39,6 +39,11 @@ export function createApp() {
   app.use(cookieParser());
   app.use(generalRateLimiter);
 
+  // Silence browser favicon 404s on API root
+  app.get('/favicon.ico', (_req, res) => {
+    res.status(204).end();
+  });
+
   // Friendly API index at root
   app.get('/', (_req, res) => {
     res.json({
