@@ -16,7 +16,7 @@ function TestimonialsCarouselContent() {
 
   return (
     <section
-      className="bg-surface py-16 lg:py-20 border-t border-gray-200/70"
+      className="bg-surface py-10 lg:py-20 border-t border-gray-200/70"
       aria-labelledby="testimonials-heading"
     >
       <div className="max-w-[1200px] mx-auto px-4">

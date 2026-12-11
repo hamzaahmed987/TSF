@@ -88,7 +88,7 @@ const PROJECT_COUNTERS = [
 function ProjectsCounterGridContent() {
   return (
     <section
-      className="bg-surface py-16 lg:py-20"
+      className="bg-surface py-10 lg:py-20"
       aria-labelledby="projects-counter-heading"
     >
       <div className="max-w-[1380px] mx-auto px-4">
@@ -99,8 +99,8 @@ function ProjectsCounterGridContent() {
           subtitle="Honest, verified numbers from our field operations in Karachi — no inflated counters, every figure backed by monthly records."
         />
 
-        {/* 4-Column × 2-Row Rounded Photo Counter Grid (JDC exact card proportions) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+        {/* 2×4 compact grid on mobile; 4×2 rounded photo counter grid on lg desktop */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
           {PROJECT_COUNTERS.map((item, idx) => (
             <Reveal
               key={item.id}
@@ -133,18 +133,18 @@ function ProjectsCounterGridContent() {
                 />
 
                 {/* Centered Counter + Label Stack */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-5">
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2.5 sm:px-5">
                   <CountUp
                     target={item.count}
-                    className="font-mono text-4xl sm:text-[44px] font-bold text-sky-300 tracking-tight leading-none drop-shadow-sm"
+                    className="font-mono text-2xl sm:text-4xl lg:text-[44px] font-bold text-sky-300 tracking-tight leading-none drop-shadow-sm"
                   />
-                  <h3 className="mt-3 font-display text-base sm:text-lg font-bold text-white leading-snug tracking-wide">
+                  <h3 className="mt-1.5 sm:mt-3 font-display text-xs sm:text-base lg:text-lg font-bold text-white leading-snug tracking-wide">
                     {item.label}
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-sky-100/80">
+                  <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs font-medium text-sky-100/80 line-clamp-1">
                     {item.sublabel}
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-display font-semibold uppercase tracking-wider text-sky-200 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <span className="hidden sm:inline-flex mt-3 items-center gap-1 text-[11px] font-display font-semibold uppercase tracking-wider text-sky-200 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
                     View Details
                     <ArrowRight className="w-3 h-3" aria-hidden="true" />
                   </span>

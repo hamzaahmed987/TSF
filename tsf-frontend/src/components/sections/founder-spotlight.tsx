@@ -58,13 +58,13 @@ const FOUNDER_SOCIALS = [
 function FounderSpotlightContent() {
   return (
     <section
-      className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 bg-white overflow-visible"
+      className="relative pt-10 pb-12 lg:pt-32 lg:pb-24 bg-white overflow-visible"
       aria-labelledby="founder-spotlight-heading"
     >
-      {/* Signature JDC Layered Full-Width Deep Navy Band Behind Split Card */}
+      {/* Signature JDC Layered Full-Width Deep Navy Band Behind Split Card (Desktop) */}
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-1/2 -translate-y-1/2 bg-trust-ribbon shadow-inner"
+        className="hidden lg:block absolute inset-x-0 top-1/2 -translate-y-1/2 bg-trust-ribbon shadow-inner"
         style={{ height: "310px" }}
       >
         <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_25%_50%,#4A93C7,transparent_55%)]" />
@@ -77,7 +77,7 @@ function FounderSpotlightContent() {
             {/* Bulletproof 50/50 Split Flex Layout */}
             <div className="flex flex-col lg:flex-row w-full lg:min-h-[400px]">
               {/* Left Half: Softly Blurred Karachi Documentary Photo + Quote */}
-              <div className="relative w-full lg:w-1/2 min-h-[260px] lg:min-h-[400px] overflow-hidden rounded-t-xl lg:rounded-l-xl lg:rounded-tr-none bg-navy-900">
+              <div className="relative w-full lg:w-1/2 min-h-[175px] sm:min-h-[220px] lg:min-h-[400px] overflow-hidden rounded-t-xl lg:rounded-l-xl lg:rounded-tr-none bg-navy-900">
                 <SmartImage
                   src={LANDING_IMAGES.founderBg}
                   fallbackSrc="/images/hero/DASTARKHWAAN.jpg"
@@ -99,8 +99,8 @@ function FounderSpotlightContent() {
               </div>
 
               {/* Mobile Portrait (visible below lg) */}
-              <div className="flex lg:hidden justify-center -mt-16 z-20 px-4">
-                <div className="w-[190px] h-[220px] rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-navy-900">
+              <div className="flex lg:hidden justify-center -mt-12 z-20 px-4">
+                <div className="w-[132px] h-[152px] rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-navy-900">
                   <SmartImage
                     src={LANDING_IMAGES.founderPortrait}
                     fallbackSrc="/images/Sir-Najam-Pics/309462125_505342184358119_2446066102084318508_n.jpg"
@@ -111,7 +111,7 @@ function FounderSpotlightContent() {
               </div>
 
               {/* Right Half: Clean White Bio Surface */}
-              <div className="w-full lg:w-1/2 p-7 sm:p-10 lg:pl-44 lg:pr-10 lg:py-10 flex flex-col justify-center text-center lg:text-left">
+              <div className="w-full lg:w-1/2 p-5 sm:p-8 lg:pl-44 lg:pr-10 lg:py-10 flex flex-col justify-center text-center lg:text-left">
                 <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-sky-600 mb-1.5">
                   Founder &amp; Settlor
                 </p>

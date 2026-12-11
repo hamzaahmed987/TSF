@@ -67,7 +67,7 @@ const MEDIA_UPDATES: MediaUpdate[] = [
 function NewsSectionContent() {
   return (
     <section
-      className="bg-white py-16 lg:py-20"
+      className="bg-white py-10 lg:py-20"
       aria-labelledby="news-heading"
     >
       <div className="max-w-[1200px] mx-auto px-4">
@@ -78,10 +78,10 @@ function NewsSectionContent() {
           subtitle="Field dispatches, graduation stories, and verified updates from our welfare operations across Karachi."
         />
 
-        {/* 3-Column Editorial Media Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+        {/* Horizontal swipe cards on mobile; 3-column grid on md+ */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-6 lg:gap-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {MEDIA_UPDATES.map((item, idx) => (
-            <Reveal key={item.id} variant="fade-up" delay={idx * 90} className="h-full">
+            <Reveal key={item.id} variant="fade-up" delay={idx * 90} className="h-full shrink-0 w-[82vw] max-w-[330px] md:w-auto md:max-w-none snap-start">
               <article className="group h-full flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-sky-300 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
                 {/* Media Photo */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-navy-900">

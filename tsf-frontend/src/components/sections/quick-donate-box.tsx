@@ -269,11 +269,11 @@ function QuickDonateBoxContent() {
       )}
       aria-labelledby="quick-donate-heading"
     >
-      <div className="max-w-[960px] mx-auto px-4">
+      <div className="max-w-[960px] mx-auto px-3 sm:px-4">
         {/* JDC-Signature Floating Quick-Donate Card: gentle desktop overlap strictly in the wave space below DONATE NOW */}
         <div
           className={cn(
-            "relative bg-white rounded-[20px] border border-navy-100/90 px-5 sm:px-10 pt-9 pb-7 sm:pt-11 sm:pb-8",
+            "relative bg-white rounded-[18px] sm:rounded-[20px] border border-navy-100/90 px-4 py-6 sm:px-10 sm:pt-11 sm:pb-8",
             HERO_FULL_IMAGE_MODE ? "mt-0 lg:-mt-12 xl:-mt-14" : "-mt-[116px]"
           )}
           style={{
@@ -327,14 +327,14 @@ function QuickDonateBoxContent() {
 
             {/* 3-Step Chevron Progress Stepper */}
             <div
-              className="grid grid-cols-3 gap-1.5 sm:gap-2 max-w-[680px] mx-auto mb-7"
+              className="grid grid-cols-3 gap-1 sm:gap-2 max-w-[680px] mx-auto mb-5 sm:mb-7"
               role="tablist"
               aria-label="Donation Steps"
             >
               {[
-                { num: 1 as const, label: "Amount & Cause" },
-                { num: 2 as const, label: "Your Details" },
-                { num: 3 as const, label: "Payment & Proof" },
+                { num: 1 as const, label: "Amount", fullLabel: "Amount & Cause" },
+                { num: 2 as const, label: "Details", fullLabel: "Your Details" },
+                { num: 3 as const, label: "Payment", fullLabel: "Payment & Proof" },
               ].map((item, idx) => {
                 const isActive = step === item.num && !donationId;
                 const isDone = step > item.num || Boolean(donationId);
@@ -348,7 +348,7 @@ function QuickDonateBoxContent() {
                       if (!donationId && item.num < step) setStep(item.num);
                     }}
                     className={cn(
-                      "h-11 px-2.5 sm:px-5 flex items-center justify-center gap-1.5 sm:gap-2 font-display text-[11px] sm:text-sm font-semibold transition-all duration-200",
+                      "h-10 sm:h-11 px-2 sm:px-5 flex items-center justify-center gap-1 sm:gap-2 font-display text-[11px] sm:text-sm font-semibold transition-all duration-200",
                       idx === 0 ? "step-chevron-first" : "step-chevron",
                       isActive
                         ? "bg-navy-900 text-white shadow-sm"
@@ -359,7 +359,7 @@ function QuickDonateBoxContent() {
                   >
                     <span
                       className={cn(
-                        "w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold shrink-0",
+                        "w-4 h-4 sm:w-5 sm:h-5 rounded-full flex items-center justify-center text-[10px] sm:text-[11px] font-bold shrink-0",
                         isActive
                           ? "bg-sky-500 text-white"
                           : isDone
@@ -367,9 +367,10 @@ function QuickDonateBoxContent() {
                           : "bg-white text-gray-500"
                       )}
                     >
-                      {isDone ? <Check className="w-3 h-3" /> : item.num}
+                      {isDone ? <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3" /> : item.num}
                     </span>
-                    <span className="truncate">{item.label}</span>
+                    <span className="sm:hidden truncate">{item.label}</span>
+                    <span className="hidden sm:inline truncate">{item.fullLabel}</span>
                   </button>
                 );
               })}

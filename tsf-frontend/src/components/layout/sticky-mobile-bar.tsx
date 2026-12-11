@@ -14,10 +14,10 @@ export function StickyMobileBar() {
       role="navigation"
       aria-label="Mobile quick actions"
     >
-      <div className="grid grid-cols-5 items-center max-w-lg mx-auto px-2 py-1.5">
+      <div className="grid grid-cols-5 items-center max-w-lg mx-auto px-1.5 py-1">
         <Link
           href="/"
-          className="flex flex-col items-center justify-center gap-0.5 py-1.5 text-sky-100/90 hover:text-white text-[10px] font-display font-semibold"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-sky-100/90 hover:text-white text-[10px] font-display font-semibold"
         >
           <Home className="w-4 h-4" aria-hidden="true" />
           <span>Home</span>
@@ -25,7 +25,7 @@ export function StickyMobileBar() {
 
         <Link
           href="/track"
-          className="flex flex-col items-center justify-center gap-0.5 py-1.5 text-sky-100/90 hover:text-white text-[10px] font-display font-semibold"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-sky-100/90 hover:text-white text-[10px] font-display font-semibold"
         >
           <SearchCheck className="w-4 h-4" aria-hidden="true" />
           <span>Track</span>
@@ -33,7 +33,7 @@ export function StickyMobileBar() {
 
         <Link
           href="/donate"
-          className="flex flex-col items-center justify-center gap-0.5 -mt-4 py-2 px-2 rounded-xl bg-sky-500 text-white shadow-lg border-2 border-white/90 text-[10px] font-display font-bold"
+          className="flex flex-col items-center justify-center gap-0.5 -mt-2.5 py-1.5 px-2 rounded-xl bg-sky-500 text-white shadow-md border-2 border-white/90 text-[10px] font-display font-bold"
         >
           <Heart className="w-4 h-4 fill-white" aria-hidden="true" />
           <span>Donate</span>
@@ -43,7 +43,7 @@ export function StickyMobileBar() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center gap-0.5 py-1.5 text-sky-100/90 hover:text-white text-[10px] font-display font-semibold"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-sky-100/90 hover:text-white text-[10px] font-display font-semibold"
         >
           <MessageCircle className="w-4 h-4" aria-hidden="true" />
           <span>WhatsApp</span>
@@ -51,7 +51,7 @@ export function StickyMobileBar() {
 
         <a
           href={`tel:${CONTACT.phoneRaw}`}
-          className="flex flex-col items-center justify-center gap-0.5 py-1.5 text-sky-100/90 hover:text-white text-[10px] font-display font-semibold"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-sky-100/90 hover:text-white text-[10px] font-display font-semibold"
         >
           <Phone className="w-4 h-4" aria-hidden="true" />
           <span>Call</span>

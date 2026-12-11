@@ -3,10 +3,18 @@
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin, MessageCircle, CheckCircle2 } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  MessageCircle,
+  CheckCircle2,
+  ChevronDown,
+} from "lucide-react";
 import { CONTACT, SOCIAL_LINKS, APP_CONFIG } from "@/lib/constants";
 import { useToast } from "@/components/ui/toast";
 import { api, getErrorMessage } from "@/lib/api";
+import { cn } from "@/lib/utils";
 
 const SOCIAL_ITEMS = [
   {
@@ -70,8 +78,6 @@ const PROGRAMME_COL_RIGHT = [
   { href: "/impact", label: "Impact Dashboard" },
   { href: "/about", label: "About TSF" },
   { href: "/track", label: "Track Donation" },
-  { href: "/apply", label: "Apply for Help" },
-  { href: "/volunteer", label: "Become a Volunteer" },
   { href: "/contact", label: "Contact Us" },
   { href: "/chat", label: "Ask TSF Assistant" },
 ];
@@ -79,8 +85,8 @@ const PROGRAMME_COL_RIGHT = [
 const BOTTOM_LINKS = [
   { href: "/programmes", label: "Programmes" },
   { href: "/transparency", label: "Transparency" },
-  { href: "/contact", label: "Contact Us" },
-  { href: "/donate", label: "Donate Now" },
+  { href: "/track", label: "Track" },
+  { href: "/donate", label: "Donate" },
 ];
 
 export function Footer() {
@@ -88,6 +94,7 @@ export function Footer() {
   const [email, setEmail] = React.useState("");
   const [isSubscribing, setIsSubscribing] = React.useState(false);
   const [subscribed, setSubscribed] = React.useState(false);
+  const [openSection, setOpenSection] = React.useState<"links" | "contact" | null>(null);
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -105,19 +112,23 @@ export function Footer() {
     }
   };
 
+  const toggleMobileSection = (sec: "links" | "contact") => {
+    setOpenSection((prev) => (prev === sec ? null : sec));
+  };
+
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/[^0-9]/g, "")}`;
 
   return (
     <footer className="bg-trust-bar text-white" role="contentinfo">
-      {/* Main 3-Column JDC-Architecture Footer */}
-      <div className="max-w-[1170px] mx-auto px-4 pb-14 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10">
-          {/* Column 1: Hanging Vertical TSF Logo Ribbon + Mission Bio + Socials */}
-          <div className="lg:col-span-4 space-y-5">
-            {/* Mirror of Header Hanging Vertical Logo Ribbon (stays 100% flush on hover — zero seam gap) */}
+      {/* Main Footer Body — Compact Accordion on Mobile, Full 3-Col JDC Layout on Desktop */}
+      <div className="max-w-[1170px] mx-auto px-4 pt-7 pb-6 lg:pt-0 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10">
+          {/* Column 1: Brand + Mission Bio + Socials */}
+          <div className="lg:col-span-4 space-y-4 lg:space-y-5">
+            {/* Desktop Hanging Vertical Logo Ribbon */}
             <Link
               href="/"
-              className="group inline-flex items-center justify-center hanging-logo-ribbon bg-white overflow-hidden px-4 pt-4 pb-5 w-[118px] sm:w-[130px] -mt-px focus:outline-none"
+              className="hidden lg:inline-flex items-center justify-center hanging-logo-ribbon bg-white overflow-hidden px-4 pt-4 pb-5 w-[130px] -mt-px focus:outline-none group"
               aria-label={`${APP_CONFIG.name} Home`}
             >
               <Image
@@ -129,16 +140,55 @@ export function Footer() {
               />
             </Link>
 
-            <p className="text-sm text-sky-100/85 leading-relaxed max-w-sm">
-              Tarannum Saeed Foundation is Karachi&apos;s dignity-to-earning
-              trust. Founded by Najam Saeed, we serve daily meals, deliver
-              monthly rations, pay university fees directly to institutions, and
-              train adults into earning careers — with every rupee tracked.
+            {/* Mobile Compact Brand Row */}
+            <div className="flex lg:hidden items-center justify-between gap-3">
+              <Link href="/" className="inline-flex items-center gap-2.5">
+                <span className="bg-white rounded-lg px-2 py-1 inline-flex items-center justify-center shadow-xs">
+                  <Image
+                    src="/images/logo/TSF-LOGO.png"
+                    alt="TSF Logo"
+                    width={54}
+                    height={36}
+                    className="h-7 w-auto object-contain"
+                  />
+                </span>
+                <div className="leading-tight">
+                  <span className="block font-display text-sm font-bold text-white">
+                    Tarannum Saeed
+                  </span>
+                  <span className="block font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-sky-300">
+                    Foundation
+                  </span>
+                </div>
+              </Link>
+
+              {/* Compact Mobile Social Icons right on the same row */}
+              <div className="flex items-center gap-2" role="list" aria-label="TSF Social Media">
+                {SOCIAL_ITEMS.map((social) => (
+                  <a
+                    key={social.key}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    role="listitem"
+                    className="w-8 h-8 rounded-full bg-white/10 hover:bg-sky-500 text-white flex items-center justify-center border border-white/15 transition-colors"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-sky-100/85 leading-relaxed lg:max-w-sm">
+              Karachi&apos;s dignity-to-earning trust — daily meals, monthly
+              rations, direct university fees, and Hunar skills with every rupee
+              tracked.
             </p>
 
-            {/* Minimal White Social Icon Row */}
+            {/* Desktop Social Row */}
             <div
-              className="flex items-center gap-3 pt-1"
+              className="hidden lg:flex items-center gap-3 pt-1"
               role="list"
               aria-label="TSF Social Media"
             >
@@ -158,30 +208,53 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2: "Our Programmes" — 2-Column Link Directory */}
-          <div className="lg:col-span-4 lg:pt-12">
-            <h2 className="font-display text-2xl font-bold text-white mb-5">
+          {/* Column 2: Programmes & Links (Collapsible on Mobile, Always Open on Desktop) */}
+          <div className="lg:col-span-4 lg:pt-12 border-t border-white/10 lg:border-t-0 pt-3.5">
+            <button
+              type="button"
+              onClick={() => toggleMobileSection("links")}
+              aria-expanded={openSection === "links"}
+              className="w-full flex lg:hidden items-center justify-between text-left py-1 cursor-pointer"
+            >
+              <span className="font-display text-sm font-bold text-white uppercase tracking-wider">
+                Our Programmes &amp; Quick Links
+              </span>
+              <ChevronDown
+                className={cn(
+                  "w-4 h-4 text-sky-300 transition-transform duration-200",
+                  openSection === "links" && "rotate-180"
+                )}
+              />
+            </button>
+
+            <h2 className="hidden lg:block font-display text-2xl font-bold text-white mb-5">
               Our Programmes
             </h2>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-2.5">
-              <ul className="space-y-2.5">
+
+            <div
+              className={cn(
+                "grid grid-cols-2 gap-x-4 lg:gap-x-6 gap-y-2 mt-3 lg:mt-0",
+                openSection === "links" ? "grid" : "hidden lg:grid"
+              )}
+            >
+              <ul className="space-y-2 lg:space-y-2.5">
                 {PROGRAMME_COL_LEFT.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm font-medium text-sky-100/90 hover:text-white hover:underline underline-offset-4 transition-colors"
+                      className="text-xs lg:text-sm font-medium text-sky-100/90 hover:text-white hover:underline underline-offset-4 transition-colors"
                     >
                       {link.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2 lg:space-y-2.5">
                 {PROGRAMME_COL_RIGHT.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm font-medium text-sky-100/90 hover:text-white hover:underline underline-offset-4 transition-colors"
+                      className="text-xs lg:text-sm font-medium text-sky-100/90 hover:text-white hover:underline underline-offset-4 transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -191,16 +264,16 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 3: Luminous Inline Email Subscribe + Contact Info */}
-          <div className="lg:col-span-4 lg:pt-12 space-y-8">
-            {/* Signature Inline White Input + Sky-Blue SUBMIT Bar */}
+          {/* Column 3: Newsletter + Contact Info (Contact collapsible on Mobile) */}
+          <div className="lg:col-span-4 lg:pt-12 space-y-4 lg:space-y-8 border-t border-white/10 lg:border-t-0 pt-3.5">
+            {/* Compact Inline Email Subscribe */}
             <div>
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-sky-300 mb-2.5">
+              <p className="font-display text-[11px] lg:text-xs font-semibold uppercase tracking-[0.14em] text-sky-300 mb-2">
                 Monthly Impact Updates
               </p>
               <form
                 onSubmit={handleSubscribe}
-                className="flex rounded-[5px] overflow-hidden shadow-[0_6px_30px_-8px_rgba(156,201,230,0.45)]"
+                className="flex rounded-[5px] overflow-hidden shadow-[0_6px_24px_-8px_rgba(156,201,230,0.4)]"
               >
                 <label htmlFor="footer-email" className="sr-only">
                   Email Address
@@ -212,12 +285,12 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address"
-                  className="flex-1 min-w-0 px-4 py-3 bg-white text-navy-900 placeholder:text-navy-900/50 font-display text-sm font-semibold focus:outline-none"
+                  className="flex-1 min-w-0 px-3.5 py-2.5 lg:py-3 bg-white text-navy-900 placeholder:text-navy-900/50 font-display text-xs lg:text-sm font-semibold focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={isSubscribing}
-                  className="px-5 py-3 bg-sky-500 hover:bg-sky-400 text-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors shrink-0 disabled:opacity-60 cursor-pointer"
+                  className="px-4 lg:px-5 py-2.5 lg:py-3 bg-sky-500 hover:bg-sky-400 text-white font-display text-xs font-bold uppercase tracking-wider transition-colors shrink-0 disabled:opacity-60 cursor-pointer"
                 >
                   {isSubscribing ? "..." : "Submit"}
                 </button>
@@ -230,36 +303,50 @@ export function Footer() {
               )}
             </div>
 
-            {/* Contact Info */}
-            <div>
-              <h2 className="font-display text-2xl font-bold text-white mb-4">
+            {/* Contact Info (Collapsible on Mobile, Always Open on Desktop) */}
+            <div className="border-t border-white/10 lg:border-t-0 pt-3 lg:pt-0">
+              <button
+                type="button"
+                onClick={() => toggleMobileSection("contact")}
+                aria-expanded={openSection === "contact"}
+                className="w-full flex lg:hidden items-center justify-between text-left py-1 cursor-pointer"
+              >
+                <span className="font-display text-sm font-bold text-white uppercase tracking-wider">
+                  Karachi Office &amp; Helpline
+                </span>
+                <ChevronDown
+                  className={cn(
+                    "w-4 h-4 text-sky-300 transition-transform duration-200",
+                    openSection === "contact" && "rotate-180"
+                  )}
+                />
+              </button>
+
+              <h2 className="hidden lg:block font-display text-2xl font-bold text-white mb-4">
                 Contact Info
               </h2>
-              <ul className="space-y-3 text-sm text-sky-100/90">
+
+              <ul
+                className={cn(
+                  "space-y-2.5 lg:space-y-3 text-xs lg:text-sm text-sky-100/90 mt-3 lg:mt-0",
+                  openSection === "contact" ? "block" : "hidden lg:block"
+                )}
+              >
                 <li className="flex items-start gap-2.5">
-                  <MapPin
-                    className="w-4 h-4 text-sky-300 shrink-0 mt-1"
-                    aria-hidden="true"
-                  />
+                  <MapPin className="w-4 h-4 text-sky-300 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{CONTACT.address.full}</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Phone
-                    className="w-4 h-4 text-sky-300 shrink-0"
-                    aria-hidden="true"
-                  />
+                  <Phone className="w-4 h-4 text-sky-300 shrink-0" aria-hidden="true" />
                   <a
                     href={`tel:${CONTACT.phoneRaw}`}
-                    className="hover:text-white transition-colors font-mono text-xs sm:text-sm"
+                    className="hover:text-white transition-colors font-mono"
                   >
                     {CONTACT.phone}
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <Mail
-                    className="w-4 h-4 text-sky-300 shrink-0"
-                    aria-hidden="true"
-                  />
+                  <Mail className="w-4 h-4 text-sky-300 shrink-0" aria-hidden="true" />
                   <a
                     href={`mailto:${CONTACT.email}`}
                     className="hover:text-white transition-colors break-all"
@@ -268,10 +355,7 @@ export function Footer() {
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <MessageCircle
-                    className="w-4 h-4 text-sky-300 shrink-0"
-                    aria-hidden="true"
-                  />
+                  <MessageCircle className="w-4 h-4 text-sky-300 shrink-0" aria-hidden="true" />
                   <a
                     href={whatsappUrl}
                     target="_blank"
@@ -287,15 +371,15 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Slim Bottom Copyright Strip (JDC exact bottom strip architecture) */}
-      <div className="bg-navy-950 border-t border-white/10 py-3.5">
-        <div className="max-w-[1170px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-sky-200/90">
+      {/* Slim Bottom Copyright Strip (padded for fixed mobile bottom dock on < md) */}
+      <div className="bg-navy-950 border-t border-white/10 pt-3.5 pb-[76px] md:pb-3.5">
+        <div className="max-w-[1170px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs font-medium text-sky-200/90">
           <p className="text-center sm:text-left">
             &copy; 2026 {APP_CONFIG.name}. All rights reserved.
           </p>
           <nav
             aria-label="Footer quick links"
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1"
+            className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1"
           >
             {BOTTOM_LINKS.map((item, idx) => (
               <React.Fragment key={item.href}>

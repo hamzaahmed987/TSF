@@ -2,9 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Poppins, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/layout/language-provider";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
-import { StickyMobileBar } from "@/components/layout/sticky-mobile-bar";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { ToastProvider } from "@/components/ui/toast";
 
 const poppins = Poppins({
@@ -96,7 +94,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/og-share.jpg",
+        url: "/images/og-share.jpg?v=2",
         width: 1200,
         height: 630,
         type: "image/jpeg",
@@ -112,7 +110,7 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/og-share.jpg",
+        url: "/images/og-share.jpg?v=2",
         alt: "Tarannum Saeed Foundation — Karachi's Dignity-to-Earning Trust",
       },
     ],
@@ -164,11 +162,8 @@ export default function RootLayout({
               dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
             />
           </head>
-          <body className="min-h-full flex flex-col antialiased bg-white text-gray-800 selection:bg-navy-800 selection:text-white">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <StickyMobileBar />
+          <body className="min-h-full flex flex-col antialiased bg-white text-gray-800 selection:bg-navy-800 selection:text-white overflow-x-clip">
+            <SiteChrome>{children}</SiteChrome>
           </body>
         </html>
       </ToastProvider>

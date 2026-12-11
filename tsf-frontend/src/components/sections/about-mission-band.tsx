@@ -20,7 +20,7 @@ const DELIVERING_WORDS = [
 function AboutMissionBandContent() {
   return (
     <section
-      className="relative overflow-hidden min-h-[620px] lg:min-h-[760px] flex items-center py-20 lg:py-24 bg-navy-900"
+      className="relative overflow-hidden py-12 lg:py-24 lg:min-h-[720px] flex items-center bg-navy-900"
       aria-labelledby="about-mission-heading"
     >
       {/* Full-bleed documentary background photo */}
@@ -50,7 +50,7 @@ function AboutMissionBandContent() {
             className="lg:col-span-5 lg:pr-14 lg:border-r lg:border-white/35 flex flex-col items-center text-center lg:items-end lg:text-right"
           >
             {/* Circular Documentary Portrait */}
-            <div className="w-40 h-40 sm:w-[180px] sm:h-[180px] rounded-full overflow-hidden border-4 border-white/90 shadow-2xl mb-6 bg-navy-800 shrink-0">
+            <div className="w-28 h-28 sm:w-40 sm:h-40 lg:w-[180px] lg:h-[180px] rounded-full overflow-hidden border-4 border-white/90 shadow-2xl mb-4 sm:mb-6 bg-navy-800 shrink-0">
               <SmartImage
                 src={LANDING_IMAGES.aboutCircle}
                 fallbackSrc="/images/programmes/ration.jpg"
@@ -61,7 +61,7 @@ function AboutMissionBandContent() {
 
             <h2
               id="about-mission-heading"
-              className="font-display text-3xl sm:text-[35px] font-bold text-white leading-tight mb-4"
+              className="font-display text-2xl sm:text-[35px] font-bold text-white leading-tight mb-3 sm:mb-4"
             >
               Dignity Is Our Main Goal
             </h2>

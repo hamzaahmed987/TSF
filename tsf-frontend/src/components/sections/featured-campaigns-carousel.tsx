@@ -23,7 +23,7 @@ function FeaturedCampaignsCarouselContent() {
 
   return (
     <section
-      className="bg-white py-16 lg:py-20 border-b border-gray-100"
+      className="bg-white py-10 lg:py-20 border-b border-gray-100"
       aria-labelledby="campaigns-heading"
     >
       <div className="max-w-[1200px] mx-auto px-4">
@@ -34,12 +34,12 @@ function FeaturedCampaignsCarouselContent() {
           subtitle="Fund a verified Karachi initiative directly — every campaign tracks raised funds, supporters, and publishes disbursement proof."
         />
 
-        {/* 4-Column Elevated Campaign Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Horizontal swipe cards on mobile; 2-col / 4-col grid on sm+ */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CAMPAIGNS.map((campaign, idx) => {
             const pct = getProgress(campaign);
             return (
-              <Reveal key={campaign.id} variant="fade-up" delay={idx * 80} className="h-full">
+              <Reveal key={campaign.id} variant="fade-up" delay={idx * 80} className="h-full shrink-0 w-[82vw] max-w-[320px] sm:w-auto sm:max-w-none snap-start">
                 <article className="group h-full flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-sky-300 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
                   {/* Campaign Photo Header */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-navy-900">
