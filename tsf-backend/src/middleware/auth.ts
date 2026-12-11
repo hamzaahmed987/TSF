@@ -1,57 +1,86 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response, NextFunction, RequestHandler } from 'express';
 import jwt from 'jsonwebtoken';
-import { JWT_SECRET } from '@/lib/config';
-import { logger } from '@/lib/logger';
+import { config } from '../lib/config';
+import { ForbiddenError, UnauthorizedError } from '../lib/errors';
+import type { AuthUser, UserRole } from '../types/user';
 
-export interface AuthRequest extends Request {
-  user?: {
-    id: string;
-    email: string;
-    role: string;
-  };
+const VALID_ROLES = new Set<UserRole>(['donor', 'volunteer', 'staff', 'admin']);
+
+function extractToken(req: Request): string | null {
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    const token = authHeader.slice(7).trim();
+    if (token) return token;
+  }
+
+  const cookieToken = req.cookies?.tsf_token;
+  if (typeof cookieToken === 'string' && cookieToken.trim()) {
+    return cookieToken.trim();
+  }
+
+  return null;
 }
 
-export const authenticateToken = (
-  req: AuthRequest,
-  res: Response,
-  next: NextFunction
-): void => {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
+function verifyToken(token: string): AuthUser | null {
+  try {
+    const decoded = jwt.verify(token, config.jwtSecret);
+    if (typeof decoded !== 'object' || decoded === null) return null;
 
+    const { id, email, role } = decoded as Partial<AuthUser>;
+    if (
+      typeof id !== 'string' ||
+      typeof email !== 'string' ||
+      typeof role !== 'string' ||
+      !VALID_ROLES.has(role as UserRole)
+    ) {
+      return null;
+    }
+
+    return { id, email, role: role as UserRole };
+  } catch {
+    return null;
+  }
+}
+
+/** Strict JWT authentication middleware */
+export function authenticate(req: Request, _res: Response, next: NextFunction): void {
+  const token = extractToken(req);
   if (!token) {
-    res.status(401).json({ error: 'Access token required' });
-    return;
+    return next(new UnauthorizedError('Authentication required'));
   }
 
-  jwt.verify(token, JWT_SECRET, (err: jwt.VerifyErrors | null, decoded: unknown) => {
-    if (err) {
-      logger.warn('Invalid token');
-      res.status(403).json({ error: 'Invalid or expired token' });
-      return;
-    }
-    req.user = decoded as { id: string; email: string; role: string };
-    next();
-  });
-};
-
-export const optionalAuth = (
-  req: AuthRequest,
-  res: Response,
-  next: NextFunction
-): void => {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
-
-  if (!token) {
-    next();
-    return;
+  const user = verifyToken(token);
+  if (!user) {
+    return next(new UnauthorizedError('Invalid or expired token'));
   }
 
-  jwt.verify(token, JWT_SECRET, (err: jwt.VerifyErrors | null, decoded: unknown) => {
-    if (!err) {
-      req.user = decoded as { id: string; email: string; role: string };
+  req.user = user;
+  next();
+}
+
+/** Attaches req.user when a valid token is present; silently continues as guest otherwise */
+export function optionalAuth(req: Request, _res: Response, next: NextFunction): void {
+  const token = extractToken(req);
+  if (token) {
+    const user = verifyToken(token);
+    if (user) {
+      req.user = user;
     }
+  }
+  next();
+}
+
+/** Role-based access control guard (must be used after authenticate) */
+export function requireRole(...allowedRoles: UserRole[]): RequestHandler {
+  return (req: Request, _res: Response, next: NextFunction): void => {
+    if (!req.user) {
+      return next(new UnauthorizedError('Authentication required'));
+    }
+
+    if (!allowedRoles.includes(req.user.role)) {
+      return next(new ForbiddenError('You do not have permission to perform this action'));
+    }
+
     next();
-  });
-};
+  };
+}

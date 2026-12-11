@@ -1,45 +1,36 @@
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import morgan from 'morgan';
-import cookieParser from 'cookie-parser';
-import { errorHandler, asyncHandler } from '@/middleware/error';
-import { logger } from '@/lib/logger';
-import { PORT, NODE_ENV, FRONTEND_URL } from '@/lib/config';
-import authRoutes from '@/routes/auth';
-import chatRoutes from '@/routes/chat';
+import { app } from './app';
+import { config } from './lib/config';
+import { logger } from './lib/logger';
+import { disconnectDatabase } from './lib/prisma';
 
-const app = express();
-
-// Security middleware
-app.use(helmet());
-app.use(cors({
-  origin: FRONTEND_URL,
-  credentials: true,
-}));
-app.use(morgan('dev'));
-app.use(express.json());
-app.use(cookieParser());
-
-// Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/chat', chatRoutes);
-
-// Health check
-app.get('/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'tsf-backend', env: NODE_ENV });
+const server = app.listen(config.port, () => {
+  logger.info('TSF Backend started', {
+    port: config.port,
+    env: config.nodeEnv,
+    allowedOrigins: config.allowedOrigins,
+  });
 });
 
-// 404 handler
-app.use((_req, res) => {
-  res.status(404).json({ error: 'Not found' });
-});
+function shutdown(signal: string): void {
+  logger.info('Graceful shutdown initiated', { signal });
+  server.close(async () => {
+    try {
+      await disconnectDatabase();
+      logger.info('Database disconnected and HTTP server closed');
+      process.exit(0);
+    } catch (error) {
+      logger.error('Error disconnecting database during shutdown', {
+        reason: error instanceof Error ? error.message : 'Unknown error',
+      });
+      process.exit(1);
+    }
+  });
 
-// Error handler (must be last)
-app.use(errorHandler);
+  setTimeout(() => {
+    logger.error('Forced shutdown after timeout');
+    process.exit(1);
+  }, 10_000).unref();
+}
 
-app.listen(PORT, () => {
-  logger.info(`TSF Backend running on port ${PORT} (${NODE_ENV})`);
-});
-
-export default app;
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));

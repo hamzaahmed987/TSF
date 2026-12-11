@@ -1,10 +1,20 @@
 import { Router } from 'express';
-import { chat, getConversation } from '@/controllers/chatController';
-import { authenticateToken } from '@/middleware/auth';
+import { sendMessage, getConversation } from '../controllers/chatController';
+import { authenticate } from '../middleware/auth';
+import { validate } from '../middleware/validate';
+import {
+  chatConversationParamsSchema,
+  chatMessageSchema,
+} from '../validators/chat.validator';
 
 const router = Router();
 
-router.post('/', authenticateToken, chat);
-router.get('/:id', authenticateToken, getConversation);
+router.post('/', authenticate, validate({ body: chatMessageSchema }), sendMessage);
+router.get(
+  '/:id',
+  authenticate,
+  validate({ params: chatConversationParamsSchema }),
+  getConversation
+);
 
 export default router;

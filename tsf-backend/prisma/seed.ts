@@ -1,0 +1,354 @@
+import 'dotenv/config';
+import bcrypt from 'bcryptjs';
+import { FundType, PrismaClient, UserRole } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+async function seedProgrammes() {
+  const programmes = [
+    {
+      id: 'dastarkhwan',
+      name: 'Tarannum Dastarkhwan',
+      shortName: 'Dastarkhwan',
+      description: 'Free daily cooked meals served with dignity in community kitchens across Karachi.',
+      costPerUnitPkr: 250,
+      unitLabel: 'meal',
+      href: '/programmes/dastarkhwan',
+      eligibility: ['Anyone in need — no questions, no paperwork, no shame'],
+      documentsRequired: ['None required'],
+      processSteps: [
+        'Donations fund fresh ingredients and community kitchen operations',
+        'Meals are cooked fresh daily under hygienic standards',
+        'Served with dignity — no filming of recipients',
+        'Daily batch totals logged in the monthly transparency ledger',
+      ],
+      sortOrder: 1,
+    },
+    {
+      id: 'ration',
+      name: 'Tarannum Ration',
+      shortName: 'Ration',
+      description: 'Monthly ration bags delivered to verified families — flour, rice, dal, oil, sugar, tea.',
+      costPerUnitPkr: 9000,
+      unitLabel: 'family/month',
+      href: '/programmes/ration',
+      eligibility: [
+        'Karachi households facing financial hardship, widowhood, disability, or loss of breadwinner',
+        'Verified through respectful door-to-door field assessment',
+      ],
+      documentsRequired: ['Applicant CNIC copy', 'Utility bill or residential proof'],
+      processSteps: [
+        'Family applies online or via Karachi office',
+        'Field team verifies need within 7 days',
+        'Rs 9,000 essential ration pack packed and delivered discreetly',
+        'Sponsor receives anonymized confirmation and delivery proof',
+      ],
+      sortOrder: 2,
+    },
+    {
+      id: 'taleem',
+      name: 'Tarannum Taleem',
+      shortName: 'Taleem',
+      description: 'College and university fees paid directly to institutions — receipts published.',
+      costPerUnitPkr: 30000,
+      unitLabel: 'semester',
+      href: '/programmes/taleem',
+      eligibility: [
+        'Deserving college and university students enrolled in recognized Karachi institutions',
+        'Merit and financial need verified by TSF committee',
+      ],
+      documentsRequired: ['Student CNIC / B-Form', 'Official institution fee challan', 'Academic transcript'],
+      processSteps: [
+        'Student submits admission details and official fee challan',
+        'TSF verifies enrollment directly with the institution',
+        'Fee paid directly into the institution bank account (never cash in hand)',
+        'Redacted fee receipt published for donor tracking',
+      ],
+      sortOrder: 3,
+    },
+    {
+      id: 'hunar',
+      name: 'Tarannum Hunar',
+      shortName: 'Hunar',
+      description: 'Free 3-month skill courses (tailoring, IT, beauty, cooking) with toolkit + market linkage.',
+      costPerUnitPkr: 25000,
+      unitLabel: 'course',
+      href: '/programmes/hunar',
+      eligibility: [
+        'Unemployed youth and women aged 18–45 seeking dignified self-reliance',
+        'Commitment to complete the full 3-month practical training',
+      ],
+      documentsRequired: ['CNIC copy', 'Brief aptitude & commitment interview'],
+      processSteps: [
+        'Applicant screened for skill interest and commitment',
+        '3-month hands-on vocational training with certified instructors',
+        'Graduates receive practical startup toolkit (sewing machine, tools, etc.)',
+        'Post-graduation income tracked honestly at 3 and 6 months',
+      ],
+      sortOrder: 4,
+    },
+  ];
+
+  for (const programme of programmes) {
+    await prisma.programme.upsert({
+      where: { id: programme.id },
+      update: programme,
+      create: programme,
+    });
+  }
+}
+
+async function seedCampaigns() {
+  const campaigns = [
+    {
+      slug: 'first-kitchen',
+      title: 'First Community Kitchen — Dastarkhwan',
+      shortDescription: 'Build our first permanent community kitchen in Lyari, Karachi.',
+      description:
+        'Help us build our first community kitchen in Lyari, Karachi. Every rupee is tracked and every batch is documented in our public monthly ledger.',
+      raisedPkr: 245000,
+      goalPkr: 600000,
+      supportersCount: 521,
+      startDate: new Date('2026-10-01T00:00:00Z'),
+      endDate: new Date('2027-01-31T00:00:00Z'),
+      imageUrl: '/images/programmes/DASTARKHWAAN.jpg',
+      fundType: FundType.GENERAL,
+      programmeId: 'dastarkhwan',
+      isFeatured: true,
+    },
+    {
+      slug: 'ramadan-ration',
+      title: 'Ramadan Ration Drive 2027',
+      shortDescription: 'Provide Rs 9,000 monthly ration bags to 200 verified Karachi families.',
+      description:
+        'Provide monthly ration bags to 200 families across Karachi for the holy month. Each bag feeds a family of 6 for 30 days with 15+ staples.',
+      raisedPkr: 890000,
+      goalPkr: 1800000,
+      supportersCount: 1240,
+      startDate: new Date('2026-11-01T00:00:00Z'),
+      endDate: new Date('2027-03-15T00:00:00Z'),
+      imageUrl: '/images/programmes/ration.jpg',
+      fundType: FundType.ZAKAT,
+      programmeId: 'ration',
+      isFeatured: true,
+    },
+    {
+      slug: 'taleem-scholarships',
+      title: 'Taleem Scholarships — Fall 2026',
+      shortDescription: 'Direct-to-institution university fee support for 50 deserving students.',
+      description:
+        'Fund university fees for 50 deserving students in Karachi. Fees are paid directly to institutions with redacted fee challan receipts published.',
+      raisedPkr: 1200000,
+      goalPkr: 2500000,
+      supportersCount: 340,
+      startDate: new Date('2026-09-01T00:00:00Z'),
+      endDate: new Date('2027-02-28T00:00:00Z'),
+      imageUrl: '/images/programmes/taleem.jpg',
+      fundType: FundType.ZAKAT,
+      programmeId: 'taleem',
+      isFeatured: true,
+    },
+    {
+      slug: 'hunar-tailoring',
+      title: 'Hunar Tailoring Course — Batch 3',
+      shortDescription: 'Free 3-month tailoring course + sewing machine kit for 30 women in Korangi.',
+      description:
+        'Free 3-month tailoring course for 30 women in Korangi. Includes sewing machine toolkit upon graduation and market linkage support.',
+      raisedPkr: 150000,
+      goalPkr: 300000,
+      supportersCount: 89,
+      startDate: new Date('2026-11-15T00:00:00Z'),
+      endDate: new Date('2027-02-15T00:00:00Z'),
+      imageUrl: '/images/programmes/hunar.jpg',
+      fundType: FundType.SADQA,
+      programmeId: 'hunar',
+      isFeatured: false,
+    },
+  ];
+
+  for (const campaign of campaigns) {
+    await prisma.campaign.upsert({
+      where: { slug: campaign.slug },
+      update: campaign,
+      create: campaign,
+    });
+  }
+}
+
+async function seedMonthlyImpact() {
+  const records = [
+    {
+      monthKey: '2026-12',
+      monthLabel: 'Dec 2026',
+      mealsServed: 312,
+      rationBags: 18,
+      feesPaid: 2,
+      hunarEnrolled: 8,
+      hunarEarning: 5,
+      zakatInPkr: 210000,
+      sadqaInPkr: 145000,
+      generalInPkr: 165000,
+      programmeSpendPkr: 442000,
+      operationalSpendPkr: 52000,
+    },
+    {
+      monthKey: '2026-11',
+      monthLabel: 'Nov 2026',
+      mealsServed: 298,
+      rationBags: 18,
+      feesPaid: 1,
+      hunarEnrolled: 8,
+      hunarEarning: 5,
+      zakatInPkr: 195000,
+      sadqaInPkr: 130000,
+      generalInPkr: 150000,
+      programmeSpendPkr: 403750,
+      operationalSpendPkr: 47500,
+    },
+    {
+      monthKey: '2026-10',
+      monthLabel: 'Oct 2026',
+      mealsServed: 285,
+      rationBags: 15,
+      feesPaid: 1,
+      hunarEnrolled: 6,
+      hunarEarning: 4,
+      zakatInPkr: 170000,
+      sadqaInPkr: 115000,
+      generalInPkr: 135000,
+      programmeSpendPkr: 357000,
+      operationalSpendPkr: 42000,
+    },
+    {
+      monthKey: '2026-09',
+      monthLabel: 'Sep 2026',
+      mealsServed: 260,
+      rationBags: 15,
+      feesPaid: 1,
+      hunarEnrolled: 6,
+      hunarEarning: 3,
+      zakatInPkr: 160000,
+      sadqaInPkr: 105000,
+      generalInPkr: 125000,
+      programmeSpendPkr: 331500,
+      operationalSpendPkr: 39000,
+    },
+    {
+      monthKey: '2026-08',
+      monthLabel: 'Aug 2026',
+      mealsServed: 240,
+      rationBags: 12,
+      feesPaid: 1,
+      hunarEnrolled: 4,
+      hunarEarning: 2,
+      zakatInPkr: 135000,
+      sadqaInPkr: 90000,
+      generalInPkr: 110000,
+      programmeSpendPkr: 284750,
+      operationalSpendPkr: 33500,
+    },
+  ];
+
+  for (const record of records) {
+    await prisma.monthlyImpactRecord.upsert({
+      where: { monthKey: record.monthKey },
+      update: record,
+      create: record,
+    });
+  }
+}
+
+async function seedFaqs() {
+  const existingCount = await prisma.faqItem.count();
+  if (existingCount > 0) return;
+
+  await prisma.faqItem.createMany({
+    data: [
+      {
+        category: 'zakat',
+        question: 'Is my Zakat kept completely separate from General & Operational funds?',
+        answer:
+          'Yes. TSF maintains a dedicated Meezan Bank Zakat account and separate accounting ledger. 100% of Zakat funds go strictly to Shariah-eligible beneficiaries — never to administrative overhead.',
+        sortOrder: 1,
+      },
+      {
+        category: 'donations',
+        question: 'How do I track where my donation went?',
+        answer:
+          'Every donation receives a unique Tracking ID (TSF-YYYYMMDD-XXXX). Enter your ID on our Track page to follow each stage from verification to allocation and sanitized proof.',
+        sortOrder: 2,
+      },
+      {
+        category: 'programmes',
+        question: 'How does Tarannum Taleem pay college and university fees?',
+        answer:
+          'TSF pays approved tuition fees directly into the educational institution bank account against an official fee challan — never cash in hand.',
+        sortOrder: 3,
+      },
+      {
+        category: 'sponsorship',
+        question: 'Can I sponsor a verified family monthly and pause anytime?',
+        answer:
+          'Yes. Through our Sponsor a Family portal you can sponsor a Rs 9,000 monthly ration pack, a student semester, or a full family plan, and pause or adjust anytime.',
+        sortOrder: 4,
+      },
+    ],
+  });
+}
+
+async function seedNisab() {
+  const effectiveDate = new Date('2026-12-01T00:00:00Z');
+  await prisma.nisabRate.upsert({
+    where: { effectiveDate },
+    update: {},
+    create: {
+      goldPerTolaPkr: 280000,
+      silverPerTolaPkr: 3350,
+      effectiveDate,
+      source: 'Karachi Sarafa Market (Baseline — update via Admin API)',
+    },
+  });
+}
+
+async function seedAdminUser() {
+  const adminEmail = process.env.SEED_ADMIN_EMAIL?.trim().toLowerCase();
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+
+  if (!adminEmail || !adminPassword) {
+    console.log('Skipping admin user seed (set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD in .env to create one).');
+    return;
+  }
+
+  const passwordHash = await bcrypt.hash(adminPassword, 12);
+  await prisma.user.upsert({
+    where: { email: adminEmail },
+    update: {},
+    create: {
+      email: adminEmail,
+      name: 'TSF Administrator',
+      passwordHash,
+      role: UserRole.ADMIN,
+    },
+  });
+  console.log(`Admin user ensured: ${adminEmail}`);
+}
+
+async function main() {
+  console.log('Seeding Tarannum Saeed Foundation database...');
+  await seedProgrammes();
+  await seedCampaigns();
+  await seedMonthlyImpact();
+  await seedFaqs();
+  await seedNisab();
+  await seedAdminUser();
+  console.log('Seed completed successfully.');
+}
+
+main()
+  .catch((err) => {
+    console.error('Seed failed:', err);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

@@ -1,117 +1,52 @@
 import { Request, Response } from 'express';
-import bcrypt from 'bcryptjs';
-import jwt, { SignOptions } from 'jsonwebtoken';
-import { logger } from '@/lib/logger';
-import { JWT_SECRET, JWT_EXPIRES_IN, BCRYPT_SALT_ROUNDS } from '@/lib/config';
+import { UnauthorizedError } from '../lib/errors';
+import { authService } from '../services/authService';
+import type {
+  BootstrapAdminInput,
+  ChangePasswordInput,
+  LoginInput,
+  RegisterInput,
+} from '../validators/auth.validator';
 
-// In-memory user store (replace with database in production)
-interface User {
-  id: string;
-  email: string;
-  passwordHash: string;
-  role: string;
-  createdAt: Date;
+export async function register(req: Request, res: Response): Promise<void> {
+  const input = req.body as RegisterInput;
+  const result = await authService.register(input);
+  res.status(201).json(result);
 }
 
-const users: Map<string, User> = new Map();
-const emailIndex: Map<string, string> = new Map();
+export async function login(req: Request, res: Response): Promise<void> {
+  const input = req.body as LoginInput;
+  const result = await authService.login(input);
+  res.json(result);
+}
 
-const signOptions: SignOptions = { expiresIn: JWT_EXPIRES_IN as SignOptions['expiresIn'] };
-
-export const register = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { email, password, role = 'donor' } = req.body;
-
-    if (!email || !password) {
-      res.status(400).json({ error: 'Email and password are required' });
-      return;
-    }
-
-    if (emailIndex.has(email)) {
-      res.status(409).json({ error: 'Email already registered' });
-      return;
-    }
-
-    const passwordHash = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS);
-    const id = `user_${Date.now()}`;
-    const user: User = {
-      id,
-      email,
-      passwordHash,
-      role,
-      createdAt: new Date(),
-    };
-
-    users.set(id, user);
-    emailIndex.set(email, id);
-
-    logger.info(`User registered: ${email}`);
-
-    const token = jwt.sign({ id, email, role }, JWT_SECRET, signOptions);
-
-    res.status(201).json({
-      message: 'User registered successfully',
-      token,
-      user: { id, email, role },
-    });
-  } catch (error) {
-    logger.error('Registration error', error);
-    res.status(500).json({ error: 'Registration failed' });
+export async function me(req: Request, res: Response): Promise<void> {
+  if (!req.user?.id) {
+    throw new UnauthorizedError('Authentication required');
   }
-};
+  const user = await authService.getCurrentUser(req.user.id);
+  res.json({ user });
+}
 
-export const login = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { email, password } = req.body;
+export async function logout(_req: Request, res: Response): Promise<void> {
+  res.clearCookie('tsf_token');
+  res.status(204).send();
+}
 
-    if (!email || !password) {
-      res.status(400).json({ error: 'Email and password are required' });
-      return;
-    }
+export async function setupStatus(_req: Request, res: Response): Promise<void> {
+  const status = await authService.getSetupStatus();
+  res.json(status);
+}
 
-    const userId = emailIndex.get(email);
-    if (!userId) {
-      res.status(401).json({ error: 'Invalid credentials' });
-      return;
-    }
+export async function bootstrapAdmin(req: Request, res: Response): Promise<void> {
+  const result = await authService.bootstrapFirstAdmin(req.body as BootstrapAdminInput);
+  res.status(201).json(result);
+}
 
-    const user = users.get(userId);
-    if (!user) {
-      res.status(401).json({ error: 'Invalid credentials' });
-      return;
-    }
-
-    const isValid = await bcrypt.compare(password, user.passwordHash);
-    if (!isValid) {
-      res.status(401).json({ error: 'Invalid credentials' });
-      return;
-    }
-
-    const token = jwt.sign(
-      { id: user.id, email: user.email, role: user.role },
-      JWT_SECRET,
-      signOptions
-    );
-
-    logger.info(`User logged in: ${email}`);
-
-    res.json({
-      message: 'Login successful',
-      token,
-      user: { id: user.id, email: user.email, role: user.role },
-    });
-  } catch (error) {
-    logger.error('Login error', error);
-    res.status(500).json({ error: 'Login failed' });
+export async function changePassword(req: Request, res: Response): Promise<void> {
+  if (!req.user?.id) {
+    throw new UnauthorizedError('Authentication required');
   }
-};
-
-export const me = (req: Request, res: Response): void => {
-  const userId = (req as any).user?.id;
-  const user = users.get(userId);
-  if (!user) {
-    res.status(404).json({ error: 'User not found' });
-    return;
-  }
-  res.json({ user: { id: user.id, email: user.email, role: user.role } });
-};
+  const result = await authService.changePassword(req.user.id, req.body as ChangePasswordInput);
+  res.json(result);
+}

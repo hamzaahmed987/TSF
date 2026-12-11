@@ -1,0 +1,556 @@
+// Tarannum Saeed Foundation (TSF) — Canonical PostgreSQL Schema (Supabase + Prisma 6)
+// Uses Supabase Transaction Pooler (DATABASE_URL) for runtime queries
+// and Direct Connection (DIRECT_URL) for Prisma migrations.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================
+// ENUMS
+// ============================================
+
+enum UserRole {
+  DONOR
+  VOLUNTEER
+  STAFF
+  ADMIN
+}
+
+enum FundType {
+  ZAKAT
+  SADQA
+  GENERAL
+}
+
+enum DonationCause {
+  DASTARKHWAN
+  RATION
+  TALEEM
+  HUNAR
+  ZAKAT
+}
+
+enum Frequency {
+  ONE_TIME
+  MONTHLY
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  JAZZCASH
+  EASYPAISA
+  CARD
+  CASH
+}
+
+enum DonationStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+enum BankAccountTag {
+  HBL_GENERAL
+  MEEZAN_ZAKAT
+  MEEZAN_SADQA
+}
+
+enum TimelineStage {
+  RECEIVED
+  ALLOCATED
+  DISTRIBUTED
+  PROOF
+  THANK_YOU
+}
+
+enum SponsorshipStatus {
+  PLEDGED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum SponsorshipPackageCode {
+  FULL_FAMILY
+  RATION_BAG
+  ORPHAN_SUPPORT
+  TALEEM_STUDENT
+  HUNAR_TRAINEE
+  DASTARKHWAN_TABLE
+}
+
+enum ApplicationType {
+  RATION
+  TALEEM
+  HUNAR
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  WAITLISTED
+}
+
+enum VolunteerAvailability {
+  WEEKDAY
+  WEEKEND
+  BOTH
+}
+
+enum VolunteerStatus {
+  PENDING
+  APPROVED
+  ACTIVE
+  INACTIVE
+}
+
+enum ContactSubject {
+  GENERAL
+  DONATIONS
+  ZAKAT
+  PROGRAMMES
+  VOLUNTEER
+  APPLY
+  TRANSPARENCY
+  COMPLAINT
+  MEDIA
+  OTHER
+}
+
+enum ContactStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+}
+
+enum ConcernCategory {
+  DONATION_TRACKING
+  FIELD_CONDUCT
+  FINANCIAL_QUERY
+  BENEFICIARY_FAIRNESS
+  OTHER
+}
+
+enum ConcernStatus {
+  OPEN
+  INVESTIGATING
+  RESOLVED
+}
+
+enum NewsletterChannel {
+  EMAIL
+  WHATSAPP
+}
+
+// ============================================
+// USERS & AUTH
+// ============================================
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  phone        String?
+  role         UserRole @default(DONOR)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  donations              Donation[]              @relation("DonorDonations")
+  verifiedDonations      Donation[]              @relation("VerifiedDonations")
+  sponsorships           Sponsorship[]
+  timelineEventsCreated  DonationTimelineEvent[]
+  assignedApplications   BeneficiaryApplication[]
+  nisabUpdates           NisabRate[]
+
+  @@index([role])
+}
+
+// ============================================
+// DONATIONS & TRACKING (SEPARATE LEDGERS)
+// ============================================
+
+model Donation {
+  id                 String         @id @default(uuid())
+  donationId         String         @unique // Format: TSF-YYYYMMDD-XXXX
+  userId             String?
+  user               User?          @relation("DonorDonations", fields: [userId], references: [id], onDelete: SetNull)
+
+  cause              DonationCause
+  fundType           FundType       @default(GENERAL) // Separate Zakat / Sadqa / General ledgers
+  frequency          Frequency      @default(ONE_TIME)
+  amountPkr          Int
+  paymentMethod      PaymentMethod  @default(BANK_TRANSFER)
+  status             DonationStatus @default(PENDING)
+  bankAccountTag     BankAccountTag
+
+  donorName          String
+  donorPhone         String
+  donorEmail         String
+  isAnonymous        Boolean        @default(false)
+
+  transactionRef     String?
+  slipProofUrl       String?        // Donor-uploaded bank/wallet transfer slip
+  receiptNumber      String?        @unique
+  receiptUrl         String?
+
+  allocatedProgramme String?
+  allocatedAt        DateTime?
+  distributedAt      DateTime?
+  fieldProofUrl      String?        // Sanitized public proof photo or fee challan
+
+  verifiedById       String?
+  verifiedBy         User?          @relation("VerifiedDonations", fields: [verifiedById], references: [id], onDelete: SetNull)
+  verifiedAt         DateTime?
+  adminNotes         String?
+
+  timeline           DonationTimelineEvent[]
+
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  @@index([userId])
+  @@index([verifiedById])
+  @@index([fundType, status])
+  @@index([cause, status])
+  @@index([createdAt])
+}
+
+model DonationTimelineEvent {
+  id           String        @id @default(uuid())
+  donationUuid String
+  donation     Donation      @relation(fields: [donationUuid], references: [id], onDelete: Cascade)
+
+  stage        TimelineStage
+  title        String
+  description  String
+  proofUrl     String?
+  isCompleted  Boolean       @default(true)
+  occurredAt   DateTime      @default(now())
+
+  createdById  String?
+  createdBy    User?         @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([donationUuid, occurredAt])
+  @@index([createdById])
+}
+
+// ============================================
+// FAMILY SPONSORSHIP (/sponsor-family)
+// ============================================
+
+model Sponsorship {
+  id                 String            @id @default(uuid())
+  sponsorshipId      String            @unique // Format: TSF-SPN-YYYYMMDD-XXXX
+  userId             String?
+  user               User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  donorName          String
+  donorPhone         String
+  donorEmail         String
+  isAnonymous        Boolean           @default(false)
+
+  frequency          Frequency         @default(MONTHLY)
+  durationMonths     Int               @default(1) // 1, 3, 6, 12
+  fundType           FundType          @default(GENERAL)
+  bankAccountTag     BankAccountTag
+  totalAmountPkr     Int
+  paymentMethod      PaymentMethod     @default(BANK_TRANSFER)
+  status             SponsorshipStatus @default(PLEDGED)
+
+  assignedFamilyCode String?           // Anonymized code e.g. TSF-FAM-042 (never real PII)
+  slipProofUrl       String?
+  nextDueDate        DateTime?
+  adminNotes         String?
+
+  items              SponsorshipItem[]
+
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([status, fundType])
+}
+
+model SponsorshipItem {
+  id              String                 @id @default(uuid())
+  sponsorshipUuid String
+  sponsorship     Sponsorship            @relation(fields: [sponsorshipUuid], references: [id], onDelete: Cascade)
+
+  packageCode     SponsorshipPackageCode
+  packageLabel    String
+  unitPricePkr    Int
+  quantity        Int
+  subtotalPkr     Int
+
+  @@index([sponsorshipUuid])
+}
+
+// ============================================
+// BENEFICIARY APPLICATIONS (/apply — SENSITIVE PII)
+// NEVER expose PII columns on public endpoints!
+// ============================================
+
+model BeneficiaryApplication {
+  id                String            @id @default(uuid())
+  applicationId     String            @unique // Format: TSF-APP-YYYYMMDD-XXXX
+  type              ApplicationType
+  status            ApplicationStatus @default(SUBMITTED)
+
+  // Private applicant details (STAFF / ADMIN ONLY)
+  fullName          String
+  cnic              String
+  phone             String
+  email             String?
+  address           String
+  area              String
+  familyMembers     Int
+  monthlyIncome     Int
+
+  // Ration-specific
+  rationReason      String?
+
+  // Taleem-specific
+  studentName       String?
+  institution       String?
+  course            String?
+  semester          String?
+  feeAmountPkr      Int?
+
+  // Hunar-specific
+  courseInterest    String?
+  educationLevel    String?
+  currentEmployment String?
+
+  // Uploaded private verification docs (STAFF / ADMIN ONLY)
+  feeChallanUrl     String?
+  cnicDocUrl        String?
+  incomeProofUrl    String?
+  utilityBillUrl    String?
+
+  assignedToId      String?
+  assignedTo        User?             @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
+  fieldSurveyNotes  String?
+  reviewedAt        DateTime?
+  decidedAt         DateTime?
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([status, type])
+  @@index([assignedToId])
+  @@index([area])
+  @@index([createdAt])
+}
+
+// ============================================
+// VOLUNTEERS, CONTACT, ACCOUNTABILITY, NEWSLETTER
+// ============================================
+
+model Volunteer {
+  id               String                @id @default(uuid())
+  volunteerId      String                @unique // Format: TSF-VOL-YYYYMMDD-XXXX
+  fullName         String
+  phone            String
+  email            String
+  area             String
+  skills           String[]
+  availability     VolunteerAvailability
+  preferredRoles   String[]
+  motivation       String
+  emergencyContact String
+  status           VolunteerStatus       @default(PENDING)
+  adminNotes       String?
+
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  @@index([status, area])
+}
+
+model ContactMessage {
+  id          String         @id @default(uuid())
+  referenceId String         @unique // Format: TSF-MSG-YYYYMMDD-XXXX
+  name        String
+  phone       String
+  email       String
+  subject     ContactSubject
+  message     String
+  status      ContactStatus  @default(NEW)
+  repliedAt   DateTime?
+  adminNotes  String?
+
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([status, subject])
+}
+
+model AccountabilityConcern {
+  id                String          @id @default(uuid())
+  referenceId       String          @unique // Format: TSF-CON-YYYYMMDD-XXXX
+  isAnonymous       Boolean         @default(false)
+  reporterName      String?
+  reporterContact   String?
+  category          ConcernCategory
+  donationRef       String?
+  details           String
+  status            ConcernStatus   @default(OPEN)
+  resolutionSummary String?
+
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@index([status, category])
+}
+
+model NewsletterSubscriber {
+  id           String            @id @default(uuid())
+  emailOrPhone String            @unique
+  channel      NewsletterChannel
+  language     String            @default("en")
+  source       String            @default("website")
+  isActive     Boolean           @default(true)
+  subscribedAt DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@index([isActive, channel])
+}
+
+// ============================================
+// PUBLIC CONTENT & TRANSPARENCY LEDGER
+// ============================================
+
+model Programme {
+  id                String   @id // e.g. "dastarkhwan", "ration", "taleem", "hunar"
+  name              String
+  shortName         String
+  description       String
+  longDescription   String?
+  costPerUnitPkr    Int
+  unitLabel         String
+  href              String
+  eligibility       String[]
+  documentsRequired String[]
+  processSteps      String[]
+  isActive          Boolean  @default(true)
+  sortOrder         Int      @default(0)
+
+  campaigns         Campaign[]
+  stories           Story[]
+
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Campaign {
+  id               String     @id @default(uuid())
+  slug             String     @unique
+  title            String
+  shortDescription String
+  description      String
+  raisedPkr        Int        @default(0)
+  goalPkr          Int
+  supportersCount  Int        @default(0)
+  startDate        DateTime
+  endDate          DateTime
+  imageUrl         String
+  fundType         FundType   @default(GENERAL)
+  isActive         Boolean    @default(true)
+  isFeatured       Boolean    @default(false)
+
+  programmeId      String?
+  programme        Programme? @relation(fields: [programmeId], references: [id], onDelete: SetNull)
+
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  @@index([isActive, isFeatured])
+  @@index([programmeId])
+}
+
+model MonthlyImpactRecord {
+  id                  String   @id @default(uuid())
+  monthKey            String   @unique // Format: "YYYY-MM" e.g. "2026-12"
+  monthLabel          String   // e.g. "Dec 2026"
+  mealsServed         Int      @default(0)
+  rationBags          Int      @default(0)
+  feesPaid            Int      @default(0)
+  hunarEnrolled       Int      @default(0)
+  hunarEarning        Int      @default(0)
+
+  // Separate financial ledger totals (PKR)
+  zakatInPkr          Int      @default(0)
+  sadqaInPkr          Int      @default(0)
+  generalInPkr        Int      @default(0)
+  programmeSpendPkr   Int      @default(0)
+  operationalSpendPkr Int      @default(0)
+
+  isPublished         Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([isPublished, monthKey])
+}
+
+model Story {
+  id                     String    @id @default(uuid())
+  slug                   String    @unique
+  displayName            String    // First name or alias only — never private full PII
+  area                   String
+  programmeId            String
+  programme              Programme @relation(fields: [programmeId], references: [id], onDelete: Restrict)
+  beforeText             String
+  afterText              String
+  fullStory              String
+  imageUrl               String
+  writtenConsentVerified Boolean   @default(false)
+  isPublished            Boolean   @default(false)
+  isFeatured             Boolean   @default(false)
+  publishedAt            DateTime?
+
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@index([isPublished, writtenConsentVerified])
+  @@index([programmeId])
+}
+
+model FaqItem {
+  id          String   @id @default(uuid())
+  category    String
+  question    String
+  answer      String
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category, isPublished, sortOrder])
+}
+
+model NisabRate {
+  id               String   @id @default(uuid())
+  goldPerTolaPkr   Int
+  silverPerTolaPkr Int
+  effectiveDate    DateTime @unique
+  source           String   @default("Karachi Sarafa Market")
+  updatedById      String?
+  updatedBy        User?    @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+  createdAt        DateTime @default(now())
+
+  @@index([updatedById])
+}

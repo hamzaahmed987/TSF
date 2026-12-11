@@ -1,29 +1,96 @@
 import { Request, Response, NextFunction } from 'express';
-import { logger } from '@/lib/logger';
+import { ZodError } from 'zod';
+import { AppError, ErrorDetails, NotFoundError } from '../lib/errors';
+import { logger } from '../lib/logger';
+import { config } from '../lib/config';
 
-export interface AppError extends Error {
-  statusCode?: number;
-  isOperational?: boolean;
+export function formatZodIssues(error: ZodError): ErrorDetails {
+  const details: ErrorDetails = {};
+  for (const issue of error.issues) {
+    const key = issue.path.length > 0 ? issue.path.join('.') : '_root';
+    if (!details[key]) {
+      details[key] = [];
+    }
+    details[key].push(issue.message);
+  }
+  return details;
 }
 
-export const errorHandler = (
-  err: AppError,
+export function notFoundHandler(req: Request, _res: Response, next: NextFunction): void {
+  next(new NotFoundError(`Route ${req.method} ${req.originalUrl} not found`));
+}
+
+export function errorHandler(
+  err: unknown,
   req: Request,
   res: Response,
-  next: NextFunction
-): void => {
-  logger.error(err.message, err.stack);
+  _next: NextFunction
+): void {
+  // Known operational AppError
+  if (err instanceof AppError) {
+    if (err.statusCode >= 500) {
+      logger.error('Operational server error', {
+        code: err.code,
+        statusCode: err.statusCode,
+        path: req.originalUrl,
+        method: req.method,
+        message: err.message,
+      });
+    }
 
-  const statusCode = err.statusCode || 500;
-  const message = err.isOperational ? err.message : 'Internal server error';
+    res.status(err.statusCode).json({
+      error: {
+        code: err.code,
+        message: err.message,
+        ...(err.details ? { details: err.details } : {}),
+      },
+    });
+    return;
+  }
 
-  res.status(statusCode).json({
-    error: message,
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
+  // Raw ZodError thrown directly from a service/controller
+  if (err instanceof ZodError) {
+    res.status(400).json({
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: 'Validation failed',
+        details: formatZodIssues(err),
+      },
+    });
+    return;
+  }
+
+  // Malformed JSON body from express.json()
+  if (
+    err instanceof SyntaxError &&
+    typeof (err as SyntaxError & { status?: number }).status === 'number' &&
+    (err as SyntaxError & { status?: number }).status === 400 &&
+    'body' in err
+  ) {
+    res.status(400).json({
+      error: {
+        code: 'BAD_REQUEST',
+        message: 'Invalid JSON payload',
+      },
+    });
+    return;
+  }
+
+  // Unknown unexpected error — never leak internals in production
+  const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+  const errorStack = err instanceof Error ? err.stack : undefined;
+
+  logger.error('Unhandled error', {
+    path: req.originalUrl,
+    method: req.method,
+    message: errorMessage,
+    ...(config.isDev && errorStack ? { stack: errorStack } : {}),
   });
-};
 
-export const asyncHandler =
-  (fn: Function) => (req: Request, res: Response, next: NextFunction) => {
-    Promise.resolve(fn(req, res, next)).catch(next);
-  };
+  res.status(500).json({
+    error: {
+      code: 'INTERNAL_ERROR',
+      message: config.isProd ? 'Internal server error' : errorMessage,
+    },
+  });
+}

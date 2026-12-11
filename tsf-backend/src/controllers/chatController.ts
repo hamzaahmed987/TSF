@@ -1,66 +1,86 @@
 import { Request, Response } from 'express';
-import { AI_SERVICE_URL } from '@/lib/config';
-import { logger } from '@/lib/logger';
+import { config } from '../lib/config';
+import { ServiceUnavailableError, UnauthorizedError } from '../lib/errors';
+import { logger } from '../lib/logger';
+import type { ChatMessageInput } from '../validators/chat.validator';
 
-export const chat = async (req: Request, res: Response): Promise<void> => {
+const AI_TIMEOUT_MS = 30_000;
+
+export async function sendMessage(req: Request, res: Response): Promise<void> {
+  if (!req.user?.id) {
+    throw new UnauthorizedError('Authentication required');
+  }
+
+  const { message, conversationId } = req.body as ChatMessageInput;
+
   try {
-    const { message, conversationId } = req.body;
-    const userId = (req as any).user?.id;
-
-    if (!message) {
-      res.status(400).json({ error: 'Message is required' });
-      return;
-    }
-
-    logger.info(`Chat request from user ${userId}: ${message.substring(0, 50)}...`);
-
-    // Forward to AI service
-    const response = await fetch(`${AI_SERVICE_URL}/chat`, {
+    const response = await fetch(`${config.aiServiceUrl}/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(AI_TIMEOUT_MS),
       body: JSON.stringify({
         message,
-        conversationId,
-        userId,
+        conversation_id: conversationId ?? null,
+        user_id: req.user.id,
       }),
     });
 
     if (!response.ok) {
-      const errorText = await response.text();
-      logger.error(`AI service error: ${response.status} ${errorText}`);
-      res.status(502).json({ error: 'AI service unavailable' });
-      return;
+      logger.warn('AI service returned non-OK status', {
+        status: response.status,
+        endpoint: '/chat',
+      });
+      throw new ServiceUnavailableError('AI assistant is temporarily unavailable');
     }
 
     const data = await response.json();
     res.json(data);
   } catch (error) {
-    logger.error('Chat error', error);
-    res.status(500).json({ error: 'Chat failed' });
+    if (error instanceof ServiceUnavailableError) {
+      throw error;
+    }
+    logger.error('Failed to reach AI service', {
+      endpoint: '/chat',
+      reason: error instanceof Error ? error.message : 'Unknown error',
+    });
+    throw new ServiceUnavailableError('AI assistant is temporarily unavailable');
   }
-};
+}
 
-export const getConversation = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export async function getConversation(req: Request, res: Response): Promise<void> {
+  if (!req.user?.id) {
+    throw new UnauthorizedError('Authentication required');
+  }
+
+  const validatedParams = res.locals.validated?.params as { id: string } | undefined;
+  const id = validatedParams?.id ?? String(req.params.id);
+
   try {
-    const { id } = req.params;
-    const userId = (req as any).user?.id;
+    const url = new URL(`${config.aiServiceUrl}/conversations/${encodeURIComponent(id)}`);
+    url.searchParams.set('userId', req.user.id);
 
-    const response = await fetch(
-      `${AI_SERVICE_URL}/conversations/${id}?userId=${userId}`
-    );
+    const response = await fetch(url.toString(), {
+      signal: AbortSignal.timeout(AI_TIMEOUT_MS),
+    });
 
     if (!response.ok) {
-      res.status(404).json({ error: 'Conversation not found' });
-      return;
+      logger.warn('AI service returned non-OK status', {
+        status: response.status,
+        endpoint: '/conversations/:id',
+      });
+      throw new ServiceUnavailableError('Could not retrieve conversation history');
     }
 
     const data = await response.json();
     res.json(data);
   } catch (error) {
-    logger.error('Get conversation error', error);
-    res.status(500).json({ error: 'Failed to get conversation' });
+    if (error instanceof ServiceUnavailableError) {
+      throw error;
+    }
+    logger.error('Failed to fetch conversation from AI service', {
+      endpoint: '/conversations/:id',
+      reason: error instanceof Error ? error.message : 'Unknown error',
+    });
+    throw new ServiceUnavailableError('AI assistant is temporarily unavailable');
   }
-};
+}
