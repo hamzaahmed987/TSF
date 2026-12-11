@@ -16,24 +16,44 @@ const PAYMENT_CHANNELS = [
 ];
 
 function HeroContent() {
-  // Optional pure full-bleed custom campaign banner artwork mode (like JDC's hero)
+  // Pure full-bleed custom campaign banner artwork mode (JDC-style clean banner, zero overlay text)
   if (HERO_FULL_IMAGE_MODE) {
     return (
       <section
-        className="relative overflow-hidden bg-navy-900 min-h-[440px] sm:min-h-[500px] lg:min-h-[560px]"
-        aria-label="Tarannum Saeed Foundation Campaign Banner"
+        className="relative w-full overflow-hidden"
+        style={{
+          background:
+            "linear-gradient(90deg, #E8F1F8 0%, #FFFFFF 50%, #FFF8DE 100%)",
+        }}
+        aria-labelledby="hero-title"
       >
-        <SmartImage
-          src={LANDING_IMAGES.heroBanner}
-          fallbackSrc="/images/hero/DASTARKHWAAN.jpg"
-          alt="Tarannum Saeed Foundation — Karachi's Dignity-to-Earning Trust"
-          loading="eager"
-          className="w-full h-full min-h-[440px] sm:min-h-[500px] lg:min-h-[560px] object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy-950/60 to-transparent"
-        />
+        {/* Accessible SEO heading without adding visual overlay text over the artwork */}
+        <h1 id="hero-title" className="sr-only">
+          Tarannum Saeed Foundation — Feed Today. Educate Tomorrow. Build Skills That Earn for Life.
+        </h1>
+
+        <div className="relative w-full max-w-[1920px] mx-auto">
+          <SmartImage
+            src={LANDING_IMAGES.heroArtwork}
+            fallbackSrc="/images/hero/DASTARKHWAAN.jpg"
+            alt="Tarannum Saeed Foundation — Feed Today. Educate Tomorrow. Build Skills That Earn for Life."
+            loading="eager"
+            className="w-full h-auto block select-none"
+          />
+
+          {/* Interactive hotspot aligned precisely over the artwork's built-in DONATE NOW pill */}
+          <a
+            href="#quick-donate"
+            aria-label="Donate Now — Scroll to Quick Donate"
+            className="absolute left-[42%] right-[42%] top-[69.5%] bottom-[19%] rounded-full cursor-pointer transition-all duration-200 hover:bg-sky-400/15 hover:ring-2 hover:ring-sky-400/70 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+          />
+
+          {/* Subtle bottom edge feather for seamless transition into the JDC floating Quick-Donate card */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-white/75 to-transparent"
+          />
+        </div>
       </section>
     );
   }

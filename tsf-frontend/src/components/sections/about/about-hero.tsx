@@ -14,6 +14,9 @@ import {
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SmartImage } from "@/components/ui/smart-image";
 import { LANDING_IMAGES } from "@/lib/landing-images";
+import { CountUp } from "@/components/ui/count-up";
+import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/lib/utils";
 
 const TRUST_HIGHLIGHTS = [
   {
@@ -39,6 +42,19 @@ const TRUST_HIGHLIGHTS = [
 ] as const;
 
 function AboutHeroContent() {
+  const [mouseX, setMouseX] = React.useState(0);
+  const [mouseY, setMouseY] = React.useState(0);
+  const parallaxDepth = 0.06;
+
+  React.useEffect(() => {
+    const handleMove = (e: MouseEvent) => {
+      setMouseX(e.clientX);
+      setMouseY(e.clientY);
+    };
+    window.addEventListener("mousemove", handleMove);
+    return () => window.removeEventListener("mousemove", handleMove);
+  }, []);
+
   return (
     <div className="relative bg-white">
       {/* Full-Bleed Documentary About Hero */}
@@ -52,7 +68,10 @@ function AboutHeroContent() {
             fallbackSrc="/images/hero/DASTARKHWAAN.jpg"
             alt="Tarannum Saeed Foundation serving communities in Karachi"
             loading="eager"
-            className="w-full h-full object-cover object-center scale-[1.02]"
+            className={cn(
+              "w-full h-full object-cover object-center scale-[1.02] transition-all duration-500 ease-out",
+              parallaxDepth > 0 && typeof window !== "undefined" && `transform translate3d(${(mouseX - window.innerWidth / 2) * parallaxDepth}px, ${(mouseY - window.innerHeight / 2) * parallaxDepth}px, 0)`
+            )}
           />
           <div
             className="absolute inset-0"
@@ -106,6 +125,16 @@ function AboutHeroContent() {
             you every step with verifiable proof.
           </p>
 
+          {/* Floating Live Impact Badge */}
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-sky-300/30 text-sky-200 font-display text-[11px] sm:text-xs font-semibold uppercase tracking-[0.15em]">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-300 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-300" />
+            </span>
+            <span>Live Impact: </span>
+            <CountUp target={312} suffix=" meals this month" className="font-mono text-base font-bold text-sky-300" />
+          </div>
+
           {/* Dual CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <Link
@@ -129,36 +158,38 @@ function AboutHeroContent() {
         </div>
       </section>
 
-      {/* Overlapping Floating 4-Pillar Trust Summary Strip */}
+      {/* Overlapping Floating 4-Pillar Trust Summary Strip — Glass Cards */}
       <div className="relative z-20 max-w-[1140px] mx-auto px-4 pb-8">
         <div
-          className="bg-white rounded-[18px] border border-navy-100/90 p-4 sm:p-5"
+          className="bg-glass rounded-[18px] p-4 sm:p-5 shadow-glass-lg"
           style={{
             marginTop: "-82px",
-            boxShadow:
-              "0 12px 36px -6px rgba(10, 37, 64, 0.22), 0 4px 12px -2px rgba(10, 37, 64, 0.1)",
           }}
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {TRUST_HIGHLIGHTS.map((item) => {
+            {TRUST_HIGHLIGHTS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
+                <Reveal
                   key={item.title}
-                  className="flex items-center gap-3.5 p-3.5 rounded-xl bg-surface border border-gray-200/80"
+                  variant="fade-up"
+                  delay={idx * 80}
+                  className="h-full"
                 >
-                  <div className="w-11 h-11 rounded-full bg-navy-900 text-sky-300 flex items-center justify-center shrink-0 shadow-xs">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  <div className="h-full flex items-center gap-3.5 p-3.5 rounded-xl bg-white/70 border border-white/50 hover:border-sky-300/60 transition-all duration-300">
+                    <div className="w-11 h-11 rounded-full bg-navy-900 text-sky-300 flex items-center justify-center shrink-0 shadow-xs group-hover:bg-sky-500 group-hover:text-navy-900 transition-colors duration-300">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-display font-bold text-sm text-navy-900 truncate">
+                        {item.title}
+                      </p>
+                      <p className="text-xs text-gray-600 truncate">
+                        {item.subtitle}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="font-display font-bold text-sm text-navy-900 truncate">
-                      {item.title}
-                    </p>
-                    <p className="text-xs text-gray-600 truncate">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                </div>
+                </Reveal>
               );
             })}
           </div>

@@ -12,7 +12,7 @@ import { TestimonialsCarousel } from "@/components/sections/testimonials-carouse
 export default function Home() {
   return (
     <div className="flex flex-col">
-      {/* 1. Full-Bleed Hero Campaign Banner */}
+      {/* 1. Full-Bleed JDC-Style Custom Hero Banner (Gemini_Generated_Image_sxtxwpsxtxwpsxtx.jpeg) */}
       <Hero />
 
       {/* 2. Overlapping Floating Quick-Donate 3-Step Card + Corner Badge */}

@@ -13,10 +13,13 @@
  * - true: Pure full-bleed custom campaign artwork banner (1920 x 720 px, JDC-style)
  *   Set to `true` once you generate a complete custom hero graphic and save it to `heroBanner`.
  */
-export const HERO_FULL_IMAGE_MODE = false;
+export const HERO_FULL_IMAGE_MODE = true;
 
 export const LANDING_IMAGES = {
-  // 1. Hero full-bleed background banner — Target: /images/hero/hero-banner.jpg (1920 x 960 px)
+  // 1a. Homepage custom full-artwork Hero Banner (text & Donate button already designed into image)
+  heroArtwork: "/images/hero/Gemini_Generated_Image_sxtxwpsxtxwpsxtx.jpeg",
+
+  // 1b. Clean documentary photo backdrop for inner page heroes (/donate, /track, /about, etc.)
   heroBanner: "/images/hero/DASTARKHWAAN.jpg",
 
   // 2. About Mission Band full-bleed background — Target: /images/sections/about-karachi-mission.jpg (1920 x 1080 px)

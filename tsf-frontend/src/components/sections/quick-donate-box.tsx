@@ -34,8 +34,10 @@ import {
 } from "@/lib/constants";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { TypewriterText } from "@/components/ui/typewriter-text";
+import { Reveal } from "@/components/ui/reveal";
 import { useToast } from "@/components/ui/toast";
 import { api, getErrorMessage, type CreateDonationPayload } from "@/lib/api";
+import { HERO_FULL_IMAGE_MODE } from "@/lib/landing-images";
 import { cn } from "@/lib/utils";
 
 const QUICK_CAUSES = [
@@ -149,6 +151,7 @@ function QuickDonateBoxContent() {
   const [frequency, setFrequency] = React.useState<"one-time" | "monthly">("one-time");
   const [selectedCause, setSelectedCause] = React.useState<string>("dastarkhwan");
   const [fundType, setFundType] = React.useState<string>("zakat");
+  const [focusedAmount, setFocusedAmount] = React.useState(false);
 
   // Step 2: Donor details
   const [donorName, setDonorName] = React.useState("");
@@ -260,17 +263,22 @@ function QuickDonateBoxContent() {
   return (
     <section
       id="quick-donate"
-      className="relative z-20 bg-white pb-12 lg:pb-16"
+      className={cn(
+        "relative z-20 bg-white pb-12 lg:pb-16",
+        HERO_FULL_IMAGE_MODE ? "pt-6 lg:pt-0" : ""
+      )}
       aria-labelledby="quick-donate-heading"
     >
       <div className="max-w-[960px] mx-auto px-4">
-        {/* JDC-Signature Overlapping Floating Card */}
+        {/* JDC-Signature Floating Quick-Donate Card: gentle desktop overlap strictly in the wave space below DONATE NOW */}
         <div
-          className="relative bg-white rounded-[20px] border border-navy-100/90 px-5 sm:px-10 pt-9 pb-7 sm:pt-11 sm:pb-8"
+          className={cn(
+            "relative bg-white rounded-[20px] border border-navy-100/90 px-5 sm:px-10 pt-9 pb-7 sm:pt-11 sm:pb-8",
+            HERO_FULL_IMAGE_MODE ? "mt-0 lg:-mt-12 xl:-mt-14" : "-mt-[116px]"
+          )}
           style={{
-            marginTop: "-116px",
             boxShadow:
-              "0 14px 42px -6px rgba(10, 37, 64, 0.28), 0 4px 12px -2px rgba(10, 37, 64, 0.12)",
+              "0 14px 42px -6px rgba(10, 37, 64, 0.22), 0 4px 12px -2px rgba(10, 37, 64, 0.1)",
           }}
         >
           {/* Subtle Monochrome Watermark Motif */}
@@ -287,10 +295,10 @@ function QuickDonateBoxContent() {
             aria-hidden="true"
             className="hidden md:flex absolute rounded-full bg-trust-badge border-4 border-white shadow-navy-lg flex-col items-center justify-center text-center px-4 animate-bob z-30"
             style={{
-              width: "152px",
-              height: "152px",
-              top: "-42px",
-              left: "-54px",
+              width: HERO_FULL_IMAGE_MODE ? "136px" : "152px",
+              height: HERO_FULL_IMAGE_MODE ? "136px" : "152px",
+              top: HERO_FULL_IMAGE_MODE ? "-26px" : "-42px",
+              left: HERO_FULL_IMAGE_MODE ? "-36px" : "-54px",
             }}
           >
             <Heart className="w-5 h-5 text-sky-300 fill-sky-300/30 mb-1.5 shrink-0" />
@@ -431,7 +439,12 @@ function QuickDonateBoxContent() {
                         value={amount}
                         onChange={(e) => setAmount(e.target.value)}
                         placeholder="5000"
-                        className="w-full h-12 pl-16 pr-4 rounded-lg border-2 border-gray-200 bg-white font-mono text-lg font-bold text-navy-900 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all"
+                        className={cn(
+                          "w-full h-12 pl-16 pr-4 rounded-lg border-2 border-gray-200 bg-white font-mono text-lg font-bold text-navy-900 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all",
+                          focusedAmount && "animate-shimmer bg-gradient-to-r from-sky-50 via-white to-sky-50 bg-[length:200%_100%]"
+                        )}
+                        onFocus={() => setFocusedAmount(true)}
+                        onBlur={() => setFocusedAmount(false)}
                       />
                     </div>
                   </div>
@@ -463,7 +476,7 @@ function QuickDonateBoxContent() {
                   </div>
 
                   {/* Live Real-Time Impact Translator Pill */}
-                  <div className="px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-[13px] font-medium text-navy-900 flex items-center justify-center gap-2">
+                  <div className="px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-[13px] font-medium text-navy-900 flex items-center justify-center gap-2 animate-pulse-ring">
                     <Sparkles className="w-4 h-4 text-sky-600 shrink-0" aria-hidden="true" />
                     <span>{impactPreview}</span>
                   </div>
