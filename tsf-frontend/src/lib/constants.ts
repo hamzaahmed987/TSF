@@ -15,7 +15,7 @@ export const APP_CONFIG = {
   description:
     "Karachi's dignity-to-earning trust — we feed today, we pay the fee tomorrow, we teach the skill that pays next month. Track every rupee.",
   url: "https://tarannumsaeedfoundation.org",
-  ogImage: "/images/og-default.jpg",
+  ogImage: "/images/og-share.jpg",
   twitterHandle: "@TSF_Karachi",
 } as const;
 
