@@ -78,12 +78,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: [
-      { url: "/icon.png", type: "image/png", sizes: "512x512" },
-      { url: "/images/logo/TSF-LOGO.png", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/icon.png"],
+    icon: [{ url: "/icon.png?v=3", type: "image/png", sizes: "192x192" }],
+    apple: [{ url: "/apple-icon.png?v=3", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/icon.png?v=3"],
   },
   openGraph: {
     type: "website",
@@ -94,11 +91,11 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/og-share.jpg?v=2",
+        url: "/images/og-logo.png?v=3",
         width: 1200,
         height: 630,
-        type: "image/jpeg",
-        alt: "Tarannum Saeed Foundation — Feed Today. Educate Tomorrow. Build Skills That Earn for Life.",
+        type: "image/png",
+        alt: "Tarannum Saeed Foundation Logo",
       },
     ],
   },
@@ -110,8 +107,8 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/og-share.jpg?v=2",
-        alt: "Tarannum Saeed Foundation — Karachi's Dignity-to-Earning Trust",
+        url: "/images/og-logo.png?v=3",
+        alt: "Tarannum Saeed Foundation Logo",
       },
     ],
   },
@@ -128,7 +125,7 @@ const organizationJsonLd = {
   alternateName: "TSF",
   url: SITE_URL,
   logo: `${SITE_URL}/images/logo/TSF-LOGO.png`,
-  image: `${SITE_URL}/images/og-share.jpg`,
+  image: `${SITE_URL}/images/og-logo.png`,
   description: SITE_DESCRIPTION,
   founder: {
     "@type": "Person",
