@@ -78,9 +78,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: [{ url: "/icon.png?v=3", type: "image/png", sizes: "192x192" }],
-    apple: [{ url: "/apple-icon.png?v=3", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/icon.png?v=3"],
+    icon: [{ url: "/icon.png?v=4", type: "image/png", sizes: "192x192" }],
+    apple: [{ url: "/apple-icon.png?v=4", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/icon.png?v=4"],
   },
   openGraph: {
     type: "website",
@@ -91,23 +91,23 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/og-logo.png?v=3",
-        width: 1200,
-        height: 630,
+        url: "/images/og-logo.png?v=4",
+        width: 800,
+        height: 800,
         type: "image/png",
         alt: "Tarannum Saeed Foundation Logo",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     site: "@TSF_Karachi",
     creator: "@TSF_Karachi",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/og-logo.png?v=3",
+        url: "/images/og-logo.png?v=4",
         alt: "Tarannum Saeed Foundation Logo",
       },
     ],
