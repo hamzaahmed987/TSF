@@ -33,6 +33,7 @@ import { LANDING_IMAGES } from "@/lib/landing-images";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SmartImage } from "@/components/ui/smart-image";
 import { useToast } from "@/components/ui/toast";
+import { api, getErrorMessage, type CreateDonationPayload } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const PORTAL_CAUSES = [
@@ -162,12 +163,36 @@ function DonatePortalInner({ zakatPrefill }: { zakatPrefill?: ZakatPrefill | nul
     }
 
     setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 600));
-    const code = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const id = `TSF-20261211-${code}`;
-    setReceiptId(id);
-    setIsSubmitting(false);
-    toast.success("Donation ID Generated!", `Your trackable ID is ${id}.`);
+    try {
+      const apiCause: CreateDonationPayload["cause"] =
+        cause === "sadqa" ? "dastarkhwan" : (cause as CreateDonationPayload["cause"]);
+      const apiFundType: CreateDonationPayload["fundType"] =
+        cause === "zakat"
+          ? "zakat"
+          : cause === "sadqa"
+          ? "sadqa"
+          : (fundType as CreateDonationPayload["fundType"]);
+
+      const result = await api.createDonation({
+        cause: apiCause,
+        amount: Math.round(numericAmount),
+        frequency,
+        fundType: apiFundType,
+        donorName: donorName.trim(),
+        donorPhone: donorPhone.trim(),
+        donorEmail: donorEmail.trim() || undefined,
+        isAnonymous: false,
+        paymentMethod: paymentMethod as CreateDonationPayload["paymentMethod"],
+        transactionRef: donorNote.trim() || undefined,
+      });
+
+      setReceiptId(result.donationId);
+      toast.success("Donation Recorded!", `Your live trackable ID is ${result.donationId}.`);
+    } catch (error) {
+      toast.error("Could Not Record Donation", getErrorMessage(error));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(
@@ -614,6 +639,14 @@ function DonatePortalInner({ zakatPrefill }: { zakatPrefill?: ZakatPrefill | nul
                       <MessageCircle className="w-4 h-4" />
                       Send Transfer Slip on WhatsApp
                     </a>
+
+                    <Link
+                      href={`/track?id=${encodeURIComponent(receiptId)}`}
+                      className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-white/10 hover:bg-white/20 text-white font-display font-bold text-xs transition-colors"
+                    >
+                      Track This Donation Live
+                      <ChevronRight className="w-4 h-4" />
+                    </Link>
 
                     <button
                       type="button"

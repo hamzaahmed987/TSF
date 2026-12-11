@@ -6,6 +6,7 @@ import { CONTACT } from "@/lib/constants";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { Reveal } from "@/components/ui/reveal";
 import { useToast } from "@/components/ui/toast";
+import { api, getErrorMessage } from "@/lib/api";
 
 function TransparencyContactContent() {
   const toast = useToast();
@@ -13,23 +14,52 @@ function TransparencyContactContent() {
   const [email, setEmail] = React.useState("");
   const [subject, setSubject] = React.useState("");
   const [message, setMessage] = React.useState("");
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [ticketId, setTicketId] = React.useState<string | null>(null);
 
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/[^0-9]/g, "")}`;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!subject.trim() || !message.trim()) {
       toast.error("Details Required", "Please provide a subject and description of your concern.");
       return;
     }
-    const generatedId = `TSF-CON-${Math.floor(100000 + Math.random() * 900000)}`;
-    setTicketId(generatedId);
-    setName("");
-    setEmail("");
-    setSubject("");
-    setMessage("");
-    toast.success("Concern Logged", `Reference ${generatedId} received by TSF governance desk.`);
+
+    const lower = `${subject} ${message}`.toLowerCase();
+    const category =
+      lower.includes("track") || lower.includes("receipt") || lower.includes("tsf-")
+        ? "donation_tracking"
+        : lower.includes("conduct") || lower.includes("staff") || lower.includes("field")
+        ? "field_conduct"
+        : lower.includes("fair") || lower.includes("beneficiar")
+        ? "beneficiary_fairness"
+        : "financial_query";
+
+    const trimmedName = name.trim();
+    const trimmedContact = email.trim();
+    const isAnonymous = !trimmedName && !trimmedContact;
+
+    setIsSubmitting(true);
+    try {
+      const result = await api.submitConcern({
+        isAnonymous,
+        reporterName: trimmedName || undefined,
+        reporterContact: trimmedContact || undefined,
+        category,
+        details: `[${subject.trim()}] ${message.trim()}`,
+      });
+      setTicketId(result.id);
+      setName("");
+      setEmail("");
+      setSubject("");
+      setMessage("");
+      toast.success("Concern Logged", `Live Reference ${result.id} saved to TSF governance desk.`);
+    } catch (error) {
+      toast.error("Could Not Log Concern", getErrorMessage(error));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -149,9 +179,10 @@ function TransparencyContactContent() {
 
                 <button
                   type="submit"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-[5px] bg-navy-900 hover:bg-sky-600 text-white font-display font-bold text-sm shadow-sm transition-colors cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-[5px] bg-navy-900 hover:bg-sky-600 text-white font-display font-bold text-sm shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
                 >
-                  Submit to Accountability Desk
+                  {isSubmitting ? "Submitting..." : "Submit to Accountability Desk"}
                 </button>
               </form>
             </div>

@@ -7,13 +7,52 @@ import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SectionRibbon } from "@/components/ui/section-ribbon";
 import { Reveal } from "@/components/ui/reveal";
 import { useToast } from "@/components/ui/toast";
+import { api } from "@/lib/api";
+
+interface ImpactRow {
+  month: string;
+  meals: number;
+  rationBags: number;
+  feesPaid: number;
+  hunarStudents: number;
+  hunarEarning: number;
+}
 
 function ImpactMonthlyTableContent() {
   const toast = useToast();
+  const [rowsData, setRowsData] = React.useState<ImpactRow[]>([...MONTHLY_IMPACT_TABLE]);
+  const [isLive, setIsLive] = React.useState(false);
+
+  React.useEffect(() => {
+    let active = true;
+    api
+      .getMonthlyImpact()
+      .then((liveRows) => {
+        if (active && Array.isArray(liveRows) && liveRows.length > 0) {
+          setRowsData(
+            liveRows.map((r) => ({
+              month: r.month,
+              meals: r.meals,
+              rationBags: r.rationBags,
+              feesPaid: r.feesPaid,
+              hunarStudents: r.hunarEnrolled,
+              hunarEarning: r.hunarEarning,
+            }))
+          );
+          setIsLive(true);
+        }
+      })
+      .catch(() => {
+        // Keep baseline table if backend is offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const totals = React.useMemo(
     () =>
-      MONTHLY_IMPACT_TABLE.reduce(
+      rowsData.reduce(
         (acc, row) => ({
           meals: acc.meals + row.meals,
           rationBags: acc.rationBags + row.rationBags,
@@ -23,7 +62,7 @@ function ImpactMonthlyTableContent() {
         }),
         { meals: 0, rationBags: 0, feesPaid: 0, hunarStudents: 0, hunarEarning: 0 }
       ),
-    []
+    [rowsData]
   );
 
   const handleExportCsv = () => {
@@ -35,7 +74,7 @@ function ImpactMonthlyTableContent() {
       "Hunar Students",
       "Graduates Earning",
     ];
-    const rows: Array<Array<string | number>> = MONTHLY_IMPACT_TABLE.map((r) => [
+    const rows: Array<Array<string | number>> = rowsData.map((r) => [
       r.month,
       r.meals,
       r.rationBags,
@@ -44,7 +83,7 @@ function ImpactMonthlyTableContent() {
       r.hunarEarning,
     ]);
     rows.push([
-      "5-Month Total",
+      `${rowsData.length}-Month Total`,
       totals.meals,
       totals.rationBags,
       totals.feesPaid,
@@ -84,7 +123,13 @@ function ImpactMonthlyTableContent() {
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-navy-900">
               <CalendarCheck2 className="w-4 h-4 text-sky-600" aria-hidden="true" />
-              Reporting Window: Aug 2026 – Dec 2026
+              Reporting Window: {rowsData[rowsData.length - 1]?.month ?? "Aug 2026"} –{" "}
+              {rowsData[0]?.month ?? "Dec 2026"}
+              {isLive && (
+                <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 font-display text-[10px] font-bold uppercase">
+                  Live DB
+                </span>
+              )}
             </span>
             <button
               type="button"
@@ -123,7 +168,7 @@ function ImpactMonthlyTableContent() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100 text-sm">
-                  {MONTHLY_IMPACT_TABLE.map((row, idx) => (
+                  {rowsData.map((row, idx) => (
                     <tr
                       key={row.month}
                       className={
@@ -163,7 +208,7 @@ function ImpactMonthlyTableContent() {
                 <tfoot>
                   <tr className="bg-sky-50 border-t-2 border-navy-200 font-bold text-navy-900">
                     <td className="px-6 py-4 font-display text-xs sm:text-sm uppercase tracking-wider">
-                      5-Month Cumulative Total
+                      {rowsData.length}-Month Cumulative Total
                     </td>
                     <td className="px-5 py-4 font-mono text-base text-center">
                       {totals.meals.toLocaleString()}

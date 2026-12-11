@@ -5,6 +5,7 @@ import { Calculator, ArrowUpRight, ShieldCheck, RotateCcw } from "lucide-react";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SectionRibbon } from "@/components/ui/section-ribbon";
 import { Reveal } from "@/components/ui/reveal";
+import { api, type LiveNisabResponse } from "@/lib/api";
 
 interface ZakatCalculatorProps {
   onDonateZakat?: (amount: number) => void;
@@ -16,6 +17,22 @@ function ZakatCalculatorContent({ onDonateZakat }: ZakatCalculatorProps) {
   const [investments, setInvestments] = React.useState("");
   const [businessStock, setBusinessStock] = React.useState("");
   const [liabilities, setLiabilities] = React.useState("");
+  const [nisab, setNisab] = React.useState<LiveNisabResponse | null>(null);
+
+  React.useEffect(() => {
+    let active = true;
+    api
+      .getNisabValue()
+      .then((data) => {
+        if (active) setNisab(data);
+      })
+      .catch(() => {
+        // Fallback silently to standard 2.5% calculation if API is offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const parse = (v: string) => Math.max(0, parseFloat(v) || 0);
 
@@ -26,7 +43,9 @@ function ZakatCalculatorContent({ onDonateZakat }: ZakatCalculatorProps) {
     parse(businessStock);
   const totalLiabilities = parse(liabilities);
   const netZakatable = Math.max(0, totalAssets - totalLiabilities);
-  const zakatPayable = Math.round(netZakatable * 0.025);
+  const silverNisab = nisab?.silverNisabPkr ?? 175875;
+  const meetsNisab = netZakatable === 0 || netZakatable >= silverNisab;
+  const zakatPayable = netZakatable >= silverNisab ? Math.round(netZakatable * 0.025) : 0;
 
   const handleReset = () => {
     setCashSavings("");
@@ -199,6 +218,13 @@ function ZakatCalculatorContent({ onDonateZakat }: ZakatCalculatorProps) {
                 </span>
                 <p className="font-mono text-3xl font-extrabold text-white mt-1">
                   PKR {zakatPayable.toLocaleString()}
+                </p>
+                <p className="text-[11px] text-sky-200/80 mt-1.5 font-mono">
+                  {netZakatable > 0 && !meetsNisab
+                    ? `Below Silver Nisab (Rs ${silverNisab.toLocaleString()}) — Zakat not obligatory`
+                    : `Silver Nisab (52.5 tola): Rs ${silverNisab.toLocaleString()}${
+                        nisab?.date ? ` • ${nisab.date}` : ""
+                      }`}
                 </p>
               </div>
 

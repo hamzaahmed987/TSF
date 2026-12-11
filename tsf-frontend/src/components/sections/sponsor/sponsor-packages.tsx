@@ -21,7 +21,20 @@ import { SectionRibbon } from "@/components/ui/section-ribbon";
 import { Reveal } from "@/components/ui/reveal";
 import { SmartImage } from "@/components/ui/smart-image";
 import { useToast } from "@/components/ui/toast";
+import { api, getErrorMessage, type CreateSponsorshipPayload } from "@/lib/api";
 import { cn } from "@/lib/utils";
+
+const PACKAGE_API_CODE_MAP: Record<
+  string,
+  CreateSponsorshipPayload["items"][number]["packageCode"]
+> = {
+  "family-ration": "ration_bag",
+  "widow-kafaalat": "orphan_support",
+  "family-education-bundle": "full_family",
+  "dastarkhwan-30": "dastarkhwan_table",
+  "taleem-semester": "taleem_student",
+  "hunar-graduate": "hunar_trainee",
+};
 
 type SponsorCategory = "all" | "kafaalat" | "food" | "uplift";
 
@@ -167,6 +180,7 @@ function SponsorPackagesContent({ quickSelection }: SponsorPackagesProps) {
   const [donorPhone, setDonorPhone] = React.useState("");
   const [donorEmail, setDonorEmail] = React.useState("");
   const [pledgeId, setPledgeId] = React.useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [copiedIban, setCopiedIban] = React.useState(false);
 
   // Sync hero Quick-Sponsor Bar selection into cart
@@ -223,7 +237,7 @@ function SponsorPackagesContent({ quickSelection }: SponsorPackagesProps) {
     }
   };
 
-  const handleConfirmPledge = (e: React.FormEvent) => {
+  const handleConfirmPledge = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!donorName.trim() || !donorPhone.trim()) {
       toast.error(
@@ -232,10 +246,40 @@ function SponsorPackagesContent({ quickSelection }: SponsorPackagesProps) {
       );
       return;
     }
-    const id = `TSF-SPN-${Math.floor(100000 + Math.random() * 900000)}`;
-    setPledgeId(id);
-    setCheckoutStep("confirmed");
-    toast.success("Sponsorship Pledge Created!", `Reference ID: ${id}`);
+
+    const items = cartItems
+      .map((item) => ({
+        packageCode: PACKAGE_API_CODE_MAP[item.id],
+        quantity: item.qty,
+      }))
+      .filter((item) => Boolean(item.packageCode));
+
+    if (items.length === 0) {
+      toast.error("Empty Cart", "Please select at least one sponsorship package.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const result = await api.createSponsorship({
+        items,
+        frequency,
+        durationMonths: 1,
+        fundType: fundType as CreateSponsorshipPayload["fundType"],
+        paymentMethod: "bank_transfer",
+        donorName: donorName.trim(),
+        donorPhone: donorPhone.trim(),
+        donorEmail: donorEmail.trim() || undefined,
+      });
+
+      setPledgeId(result.sponsorshipId);
+      setCheckoutStep("confirmed");
+      toast.success("Sponsorship Pledge Saved!", `Live Reference ID: ${result.sponsorshipId}`);
+    } catch (error) {
+      toast.error("Could Not Save Sponsorship", getErrorMessage(error));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const whatsappConfirmUrl = `https://wa.me/${CONTACT.whatsapp.replace(
@@ -636,9 +680,10 @@ function SponsorPackagesContent({ quickSelection }: SponsorPackagesProps) {
 
                     <button
                       type="submit"
-                      className="w-full py-3.5 px-5 rounded-lg bg-sky-500 hover:bg-navy-900 text-white font-display font-bold text-sm shadow-md transition-colors cursor-pointer"
+                      disabled={isSubmitting}
+                      className="w-full py-3.5 px-5 rounded-lg bg-sky-500 hover:bg-navy-900 text-white font-display font-bold text-sm shadow-md transition-colors disabled:opacity-60 cursor-pointer"
                     >
-                      Confirm Sponsorship Pledge
+                      {isSubmitting ? "Saving Pledge..." : "Confirm Sponsorship Pledge"}
                     </button>
                   </form>
                 )}

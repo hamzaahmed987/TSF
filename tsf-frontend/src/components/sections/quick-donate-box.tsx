@@ -35,6 +35,7 @@ import {
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { TypewriterText } from "@/components/ui/typewriter-text";
 import { useToast } from "@/components/ui/toast";
+import { api, getErrorMessage, type CreateDonationPayload } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const QUICK_CAUSES = [
@@ -203,15 +204,43 @@ function QuickDonateBoxContent() {
   const handleComplete = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 550));
-    const code = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const generated = `TSF-20261211-${code}`;
-    setDonationId(generated);
-    setIsSubmitting(false);
-    toast.success(
-      "Donation Pledge Created!",
-      `Your trackable Donation ID is ${generated}.`
-    );
+    try {
+      const apiCause: CreateDonationPayload["cause"] =
+        selectedCause === "sponsor-family"
+          ? "ration"
+          : selectedCause === "kitchen-build" || selectedCause === "sadqa"
+          ? "dastarkhwan"
+          : (selectedCause as CreateDonationPayload["cause"]);
+
+      const apiFundType: CreateDonationPayload["fundType"] =
+        selectedCause === "zakat"
+          ? "zakat"
+          : selectedCause === "sadqa"
+          ? "sadqa"
+          : (fundType as CreateDonationPayload["fundType"]);
+
+      const result = await api.createDonation({
+        cause: apiCause,
+        amount: Math.round(numericAmount),
+        frequency,
+        fundType: apiFundType,
+        donorName: donorName.trim(),
+        donorPhone: donorPhone.trim(),
+        donorEmail: donorEmail.trim() || undefined,
+        isAnonymous: false,
+        paymentMethod: paymentMethod as CreateDonationPayload["paymentMethod"],
+      });
+
+      setDonationId(result.donationId);
+      toast.success(
+        "Donation Pledge Saved!",
+        `Your live trackable Donation ID is ${result.donationId}.`
+      );
+    } catch (error) {
+      toast.error("Could Not Save Donation", getErrorMessage(error));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -744,6 +773,13 @@ function QuickDonateBoxContent() {
                     <MessageCircle className="w-4 h-4 text-sky-300" />
                     Send Transfer Slip on WhatsApp
                   </a>
+                  <Link
+                    href={`/track?id=${encodeURIComponent(donationId)}`}
+                    className="inline-flex items-center gap-1.5 px-5 py-3 rounded-[6px] bg-sky-500 hover:bg-sky-600 text-white font-display text-sm font-bold transition-colors"
+                  >
+                    Track Live Status
+                    <ChevronRight className="w-4 h-4" />
+                  </Link>
                   <button
                     type="button"
                     onClick={handleReset}

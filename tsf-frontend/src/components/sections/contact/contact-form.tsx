@@ -7,7 +7,17 @@ import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SectionRibbon } from "@/components/ui/section-ribbon";
 import { Reveal } from "@/components/ui/reveal";
 import { useToast } from "@/components/ui/toast";
+import { api, getErrorMessage, type LiveContactPayload } from "@/lib/api";
 import { cn } from "@/lib/utils";
+
+const TOPIC_TO_SUBJECT: Record<string, LiveContactPayload["subject"]> = {
+  "Donation & Receipt": "donations",
+  "Sponsor a Family": "programmes",
+  "Apply for Help": "apply",
+  Volunteer: "volunteer",
+  "Schedule a Visit": "general",
+  "General Inquiry": "general",
+};
 
 const TOPIC_OPTIONS = [
   "Donation & Receipt",
@@ -30,6 +40,24 @@ function ContactFormContent() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [referenceId, setReferenceId] = React.useState<string | null>(null);
   const [openFaqIdx, setOpenFaqIdx] = React.useState<number | null>(0);
+  const [faqs, setFaqs] = React.useState<Array<{ question: string; answer: string }>>([...FAQS]);
+
+  React.useEffect(() => {
+    let active = true;
+    api
+      .getFAQs()
+      .then((liveFaqs) => {
+        if (active && Array.isArray(liveFaqs) && liveFaqs.length > 0) {
+          setFaqs(liveFaqs.map((f) => ({ question: f.question, answer: f.answer })));
+        }
+      })
+      .catch(() => {
+        // Keep static FAQs if backend is offline
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleChange = (field: keyof typeof formData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -43,12 +71,22 @@ function ContactFormContent() {
     }
 
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 650));
-    const generated = `TSF-MSG-${Math.floor(100000 + Math.random() * 900000)}`;
-    setReferenceId(generated);
-    setFormData({ name: "", phone: "", email: "", message: "" });
-    setIsSubmitting(false);
-    toast.success("Message Sent", `Reference ${generated} — our team replies within 24 hours.`);
+    try {
+      const result = await api.submitContact({
+        name: formData.name.trim(),
+        phone: formData.phone.trim() || undefined,
+        email: formData.email.trim() || undefined,
+        subject: TOPIC_TO_SUBJECT[topic] ?? "general",
+        message: formData.message.trim(),
+      });
+      setReferenceId(result.id);
+      setFormData({ name: "", phone: "", email: "", message: "" });
+      toast.success("Message Saved", `Reference ${result.id} — our team replies within 24 hours.`);
+    } catch (error) {
+      toast.error("Could Not Send Message", getErrorMessage(error));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -213,7 +251,7 @@ function ContactFormContent() {
               </div>
 
               <div className="space-y-2.5">
-                {FAQS.map((faq, idx) => {
+                {faqs.map((faq, idx) => {
                   const isOpen = openFaqIdx === idx;
                   return (
                     <div

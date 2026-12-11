@@ -96,18 +96,172 @@ function getAuthHeaders(): Record<string, string> {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
+export interface LiveBankAccount {
+  tag: string;
+  fundType: "zakat" | "sadqa" | "general";
+  title: string;
+  bank: string;
+  accountNumber: string;
+  iban: string;
+  branch: string;
+}
+
+export interface CreateDonationPayload {
+  cause: "dastarkhwan" | "ration" | "taleem" | "hunar" | "zakat";
+  amount: number;
+  frequency: "one-time" | "monthly";
+  fundType: "zakat" | "sadqa" | "general";
+  donorName: string;
+  donorPhone: string;
+  donorEmail?: string;
+  isAnonymous?: boolean;
+  paymentMethod: "card" | "jazzcash" | "easypaisa" | "bank_transfer" | "cash";
+  transactionRef?: string;
+}
+
+export interface LiveDonationResponse {
+  success: boolean;
+  donationId: string;
+  status: string;
+  amount: number;
+  cause: string;
+  fundType: string;
+  frequency: string;
+  bankAccount: LiveBankAccount;
+  message?: string;
+}
+
+export interface CreateSponsorshipPayload {
+  items: Array<{
+    packageCode:
+      | "full_family"
+      | "ration_bag"
+      | "orphan_support"
+      | "taleem_student"
+      | "hunar_trainee"
+      | "dastarkhwan_table";
+    quantity: number;
+  }>;
+  frequency: "monthly" | "one-time";
+  durationMonths: 1 | 3 | 6 | 12;
+  fundType: "zakat" | "sadqa" | "general";
+  paymentMethod?: "card" | "jazzcash" | "easypaisa" | "bank_transfer" | "cash";
+  donorName: string;
+  donorPhone: string;
+  donorEmail?: string;
+  isAnonymous?: boolean;
+}
+
+export interface LiveSponsorshipResponse {
+  success: boolean;
+  sponsorshipId: string;
+  status: string;
+  frequency: string;
+  durationMonths: number;
+  fundType: string;
+  monthlyTotalPkr: number;
+  totalAmountPkr: number;
+  bankAccount: LiveBankAccount;
+  message?: string;
+}
+
+export interface LiveContactPayload {
+  name: string;
+  phone?: string;
+  email?: string;
+  subject:
+    | "general"
+    | "donations"
+    | "zakat"
+    | "programmes"
+    | "volunteer"
+    | "apply"
+    | "transparency"
+    | "complaint"
+    | "media"
+    | "other";
+  message: string;
+}
+
+export interface LiveConcernPayload {
+  isAnonymous: boolean;
+  reporterName?: string;
+  reporterContact?: string;
+  category:
+    | "donation_tracking"
+    | "field_conduct"
+    | "financial_query"
+    | "beneficiary_fairness"
+    | "other";
+  donationRef?: string;
+  details: string;
+}
+
+export interface LiveNisabResponse {
+  goldPerTola: number;
+  silverPerTola: number;
+  goldNisabPkr: number;
+  silverNisabPkr: number;
+  date: string;
+  source?: string;
+}
+
 export const api = {
   // ============================================
-  // DONATIONS
+  // DONATIONS & TRACKING
   // ============================================
 
-  async createDonation(data: DonationFormData): Promise<DonationResponse> {
+  async createDonation(data: CreateDonationPayload | DonationFormData): Promise<LiveDonationResponse> {
     const response = await fetchWithTimeout(`${API_CONFIG.baseUrl}/api/donations`, {
       method: "POST",
       headers: getAuthHeaders(),
       body: JSON.stringify(data),
     });
-    return handleResponse<DonationResponse>(response);
+    return handleResponse<LiveDonationResponse>(response);
+  },
+
+  async trackDonation(donationId: string): Promise<DonationTracking> {
+    const response = await fetchWithTimeout(
+      `${API_CONFIG.baseUrl}/api/track/${encodeURIComponent(donationId.trim())}`,
+      { headers: getAuthHeaders() }
+    );
+    return handleResponse<DonationTracking>(response);
+  },
+
+  async attachDonationProof(
+    donationId: string,
+    payload: { transactionRef?: string; slipProofUrl?: string; donorEmail?: string; donorPhone?: string }
+  ): Promise<{ success: boolean; donationId: string; status: string; message: string }> {
+    const response = await fetchWithTimeout(
+      `${API_CONFIG.baseUrl}/api/donations/${encodeURIComponent(donationId.trim())}/proof`,
+      {
+        method: "POST",
+        headers: getAuthHeaders(),
+        body: JSON.stringify(payload),
+      }
+    );
+    return handleResponse(response);
+  },
+
+  // ============================================
+  // SPONSORSHIPS
+  // ============================================
+
+  async createSponsorship(data: CreateSponsorshipPayload): Promise<LiveSponsorshipResponse> {
+    const response = await fetchWithTimeout(`${API_CONFIG.baseUrl}/api/sponsorships`, {
+      method: "POST",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(data),
+    });
+    return handleResponse<LiveSponsorshipResponse>(response);
+  },
+
+  async getSponsorship(sponsorshipId: string): Promise<LiveSponsorshipResponse> {
+    const response = await fetchWithTimeout(
+      `${API_CONFIG.baseUrl}/api/sponsorships/${encodeURIComponent(sponsorshipId.trim())}`,
+      { headers: getAuthHeaders() }
+    );
+    return handleResponse<LiveSponsorshipResponse>(response);
   },
 
   async getDonation(donationId: string): Promise<DonationTracking> {
@@ -270,11 +424,11 @@ export const api = {
     return handleResponse<ZakatCalculationResult>(response);
   },
 
-  async getNisabValue(): Promise<{ goldPerTola: number; silverPerTola: number; date: string }> {
+  async getNisabValue(): Promise<LiveNisabResponse> {
     const response = await fetchWithTimeout(`${API_CONFIG.baseUrl}/api/zakat/nisab`, {
       headers: getAuthHeaders(),
     });
-    return handleResponse(response);
+    return handleResponse<LiveNisabResponse>(response);
   },
 
   // ============================================
@@ -323,16 +477,25 @@ export const api = {
   },
 
   // ============================================
-  // CONTACT
+  // CONTACT & ACCOUNTABILITY CONCERNS
   // ============================================
 
-  async submitContact(data: ContactFormData): Promise<{ id: string }> {
+  async submitContact(data: LiveContactPayload | ContactFormData): Promise<{ id: string; message?: string }> {
     const response = await fetchWithTimeout(`${API_CONFIG.baseUrl}/api/contact`, {
       method: "POST",
       headers: getAuthHeaders(),
       body: JSON.stringify(data),
     });
-    return handleResponse<{ id: string }>(response);
+    return handleResponse<{ id: string; message?: string }>(response);
+  },
+
+  async submitConcern(data: LiveConcernPayload): Promise<{ id: string; status: string; message?: string }> {
+    const response = await fetchWithTimeout(`${API_CONFIG.baseUrl}/api/concerns`, {
+      method: "POST",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(data),
+    });
+    return handleResponse<{ id: string; status: string; message?: string }>(response);
   },
 
   // ============================================
@@ -392,9 +555,18 @@ export function isApiError(error: unknown): error is ApiError {
 
 export function getErrorMessage(error: unknown): string {
   if (isApiError(error)) {
+    if (error.details) {
+      const firstFieldErrors = Object.values(error.details).flat();
+      if (firstFieldErrors.length > 0) {
+        return firstFieldErrors[0];
+      }
+    }
     return error.message;
   }
   if (error instanceof Error) {
+    if (error.message === "Failed to fetch") {
+      return "Unable to reach TSF server. Please ensure the backend API is running.";
+    }
     return error.message;
   }
   return "An unexpected error occurred";

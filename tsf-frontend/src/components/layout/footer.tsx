@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Mail, Phone, MapPin, MessageCircle, CheckCircle2 } from "lucide-react";
 import { CONTACT, SOCIAL_LINKS, APP_CONFIG } from "@/lib/constants";
 import { useToast } from "@/components/ui/toast";
+import { api, getErrorMessage } from "@/lib/api";
 
 const SOCIAL_ITEMS = [
   {
@@ -85,14 +86,23 @@ const BOTTOM_LINKS = [
 export function Footer() {
   const toast = useToast();
   const [email, setEmail] = React.useState("");
+  const [isSubscribing, setIsSubscribing] = React.useState(false);
   const [subscribed, setSubscribed] = React.useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-    toast.success("Subscribed!", "You will receive monthly TSF impact reports.");
+    setIsSubscribing(true);
+    try {
+      await api.subscribeNewsletter(email.trim(), "en", "footer");
+      setSubscribed(true);
+      setEmail("");
+      toast.success("Subscribed!", "You will receive monthly TSF impact reports.");
+    } catch (error) {
+      toast.error("Subscription Failed", getErrorMessage(error));
+    } finally {
+      setIsSubscribing(false);
+    }
   };
 
   const whatsappUrl = `https://wa.me/${CONTACT.whatsapp.replace(/[^0-9]/g, "")}`;
@@ -206,9 +216,10 @@ export function Footer() {
                 />
                 <button
                   type="submit"
-                  className="px-5 py-3 bg-sky-500 hover:bg-sky-400 text-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors shrink-0 cursor-pointer"
+                  disabled={isSubscribing}
+                  className="px-5 py-3 bg-sky-500 hover:bg-sky-400 text-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors shrink-0 disabled:opacity-60 cursor-pointer"
                 >
-                  Submit
+                  {isSubscribing ? "..." : "Submit"}
                 </button>
               </form>
               {subscribed && (
