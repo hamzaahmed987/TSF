@@ -44,11 +44,15 @@ export const LANDING_IMAGES = {
   campaignTaleem: "/images/programmes/taleem.jpg",              // Target: /images/campaigns/taleem-scholarships.jpg
   campaignHunar: "/images/programmes/hunar.jpg",                // Target: /images/campaigns/hunar-tailoring.jpg
 
-  // 6. Founder Spotlight
+  // 6. Founder Spotlight & About Page (Najam Saeed)
   // Blurred left documentary backdrop — Target: /images/sections/founder-bg.jpg (900 x 600 px)
   founderBg: "/images/hero/DASTARKHWAAN.jpg",
-  // Pop-out center portrait — Target: /images/founder/najam-saeed-cutout.png (600 x 840 px transparent PNG)
-  founderPortrait: "/images/Sir-Najam-Pics/309462125_505342184358119_2446066102084318508_n.jpg",
+  // Transparent PNG pop-out cutout for Homepage Founder Spotlight
+  founderCutout: "/images/Najam-Saeed-Pics/Najam-Saeed1.png",
+  // Speaking on mic documentary photo for About page Founder Story
+  founderSpeaking: "/images/Najam-Saeed-Pics/Najam-Saeed2.jpeg",
+  // Formal Navy Suit & Red Tie studio portrait for Board of Trustees & Mobile cards
+  founderPortrait: "/images/Najam-Saeed-Pics/Najam-Saeed3.jpeg",
 
   // 7. Media & Field Updates 3-Column Cards (each 800 x 500 px, 16:10 ratio)
   newsLyariKitchen: "/images/programmes/DASTARKHWAAN.jpg",      // Target: /images/news/lyari-kitchen.jpg

@@ -6,6 +6,7 @@ import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SectionRibbon } from "@/components/ui/section-ribbon";
 import { Reveal } from "@/components/ui/reveal";
 import { SmartImage } from "@/components/ui/smart-image";
+import { LANDING_IMAGES } from "@/lib/landing-images";
 
 interface TeamMember {
   name: string;
@@ -23,7 +24,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     initials: "NS",
     role: "Founder & Settlor",
     department: "Trust Governance & Strategy",
-    image: "/images/Sir-Najam-Pics/309462125_505342184358119_2446066102084318508_n.jpg",
+    image: LANDING_IMAGES.founderPortrait,
     bio: "Karachi entrepreneur who established Tarannum Saeed Foundation to combine human dignity with public, rupee-by-rupee accountability.",
     email: "najam@tarannumsaeedfoundation.org",
   },
@@ -65,7 +66,11 @@ function AboutTeamContent() {
               <article className="h-full bg-white rounded-xl border border-gray-200 hover:border-sky-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 p-7 flex flex-col items-center text-center">
                 {/* Properly positioned circular avatar */}
                 <div className="relative w-28 h-28 mb-5">
-                  <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-sky-100 shadow-md bg-trust-badge flex items-center justify-center">
+                  <div
+                    className={`relative w-full h-full rounded-full overflow-hidden border-4 border-sky-100 shadow-md flex items-center justify-center ${
+                      member.image ? "bg-white" : "bg-navy-900"
+                    }`}
+                  >
                     {member.image ? (
                       <SmartImage
                         src={member.image}

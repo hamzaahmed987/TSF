@@ -99,11 +99,11 @@ function FounderSpotlightContent() {
               </div>
 
               {/* Mobile Portrait (visible below lg) */}
-              <div className="flex lg:hidden justify-center -mt-12 z-20 px-4">
-                <div className="w-[132px] h-[152px] rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-navy-900">
+              <div className="flex lg:hidden justify-center -mt-14 z-20 px-4">
+                <div className="w-[136px] h-[144px] rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-white">
                   <SmartImage
                     src={LANDING_IMAGES.founderPortrait}
-                    fallbackSrc="/images/Sir-Najam-Pics/309462125_505342184358119_2446066102084318508_n.jpg"
+                    fallbackSrc={LANDING_IMAGES.founderSpeaking}
                     alt="Najam Saeed — Founder & Settlor, Tarannum Saeed Foundation"
                     className="w-full h-full object-cover object-top"
                   />
@@ -160,23 +160,17 @@ function FounderSpotlightContent() {
               </div>
             </div>
 
-            {/* Desktop Center-Seam Pop-Out Portrait Rising 48px Above Card Top Edge */}
+            {/* Desktop Center-Seam Transparent PNG Pop-Out Cutout (JDC-Style) */}
             <div
-              className="hidden lg:block absolute left-1/2 -translate-x-1/2 z-20 pointer-events-none"
-              style={{ width: "268px", top: "-48px", bottom: "0px" }}
+              className="hidden lg:flex items-end justify-center absolute left-1/2 -translate-x-1/2 bottom-0 z-20 pointer-events-none"
+              style={{ width: "504px", height: "672px" }}
             >
-              <div className="relative w-full h-full rounded-t-2xl overflow-hidden border-[5px] border-b-0 border-white shadow-2xl bg-navy-900">
-                <SmartImage
-                  src={LANDING_IMAGES.founderPortrait}
-                  fallbackSrc="/images/Sir-Najam-Pics/309462125_505342184358119_2446066102084318508_n.jpg"
-                  alt="Najam Saeed — Founder & Settlor, Tarannum Saeed Foundation"
-                  className="w-full h-full object-cover object-top"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy-950/60 to-transparent"
-                />
-              </div>
+              <SmartImage
+                src={LANDING_IMAGES.founderCutout}
+                fallbackSrc={LANDING_IMAGES.founderPortrait}
+                alt="Najam Saeed — Founder & Settlor, Tarannum Saeed Foundation"
+                className="w-full h-full object-contain object-bottom drop-shadow-[0_18px_24px_rgba(10,37,64,0.28)] select-none"
+              />
             </div>
           </div>
         </Reveal>

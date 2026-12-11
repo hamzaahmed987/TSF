@@ -7,6 +7,7 @@ import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SectionRibbon } from "@/components/ui/section-ribbon";
 import { Reveal } from "@/components/ui/reveal";
 import { SmartImage } from "@/components/ui/smart-image";
+import { LANDING_IMAGES } from "@/lib/landing-images";
 
 function AboutFounderContent() {
   return (
@@ -38,11 +39,11 @@ function AboutFounderContent() {
 
               <div className="relative z-10 rounded-2xl overflow-hidden border-2 border-white shadow-2xl aspect-[4/5] bg-navy-900 group">
                 <SmartImage
-                  src="/images/Sir-Najam-Pics/1761644845602.jpg"
-                  fallbackSrc="/images/Sir-Najam-Pics/309462125_505342184358119_2446066102084318508_n.jpg"
-                  alt="Najam Saeed — Founder & Settlor, Tarannum Saeed Foundation"
+                  src={LANDING_IMAGES.founderSpeaking}
+                  fallbackSrc={LANDING_IMAGES.founderPortrait}
+                  alt="Najam Saeed speaking on stage — Founder & Settlor, Tarannum Saeed Foundation"
                   loading="eager"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top scale-[1.24] origin-[52%_14%] transition-transform duration-700 group-hover:scale-[1.29]"
                 />
                 <div
                   aria-hidden="true"
