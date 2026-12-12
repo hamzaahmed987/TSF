@@ -1,0 +1,42 @@
+# Vercel ignore file — exclude from deployment bundle
+# (similar to .gitignore but specific to Vercel)
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Environment variables (keep .env.example only)
+.env
+.env.*
+!.env.example
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test files
+*_test.py
+test_*.py
+run_test_server.py
+test_agent_direct.py
+test_server.py
+
+# Documentation (keep if needed for bundle size)
+IMPROVEMENT_PLAN.md
+
+# Development scripts
+*.bat
+*.ps1
