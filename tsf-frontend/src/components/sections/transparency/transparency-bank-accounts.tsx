@@ -143,7 +143,7 @@ function TransparencyBankAccountsContent() {
                           `${account.bank} Account Number`
                         )
                       }
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[5px] bg-surface hover:bg-navy-900 text-navy-900 hover:text-white border border-gray-200 hover:border-navy-900 font-display text-xs font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-surface hover:bg-navy-900 text-navy-900 hover:text-white border border-gray-200 hover:border-navy-900 font-display text-xs font-semibold transition-colors cursor-pointer"
                     >
                       {accCopied ? (
                         <>
@@ -166,7 +166,7 @@ function TransparencyBankAccountsContent() {
                           `${account.bank} IBAN`
                         )
                       }
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-[5px] bg-navy-900 hover:bg-sky-600 text-white font-display text-xs font-bold transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-navy-900 hover:bg-sky-600 text-white font-display text-xs font-semibold transition-colors cursor-pointer"
                     >
                       {ibanCopied ? (
                         <>

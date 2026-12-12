@@ -180,7 +180,7 @@ function TransparencyContactContent() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-[5px] bg-navy-900 hover:bg-sky-600 text-white font-display font-bold text-sm shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-lg bg-navy-900 hover:bg-sky-600 text-white font-display font-semibold text-sm shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
                 >
                   {isSubmitting ? "Submitting..." : "Submit to Accountability Desk"}
                 </button>

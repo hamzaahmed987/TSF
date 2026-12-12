@@ -88,10 +88,10 @@ const PROJECT_COUNTERS = [
 function ProjectsCounterGridContent() {
   return (
     <section
-      className="bg-surface py-10 lg:py-20"
+      className="bg-surface py-12 lg:py-20 border-y border-gray-200/70"
       aria-labelledby="projects-counter-heading"
     >
-      <div className="max-w-[1380px] mx-auto px-4">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <SectionRibbon
           id="projects-counter-heading"
           prefix="Our"
@@ -105,46 +105,40 @@ function ProjectsCounterGridContent() {
             <Reveal
               key={item.id}
               variant="fade-up"
-              delay={idx * 65}
+              delay={idx * 55}
               className="h-full"
             >
               <Link
                 href={item.href}
-                className="group relative block aspect-[6/5] rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 bg-navy-900"
+                className="group relative block aspect-[4/3] sm:aspect-[6/5] rounded-xl overflow-hidden border border-navy-800/20 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 bg-navy-900"
               >
                 {/* Background documentary photo */}
                 <SmartImage
                   src={item.image}
                   fallbackSrc={item.fallback}
                   alt={item.label}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
 
                 {/* Deep Navy Translucent Tint Overlay */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-navy-950/88 via-navy-900/70 to-navy-900/58 group-hover:from-navy-950/82 group-hover:via-navy-900/58 group-hover:to-navy-800/45 transition-all duration-300"
-                />
-
-                {/* Subtle Inner Accent Frame */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-2.5 rounded-lg border border-white/15 group-hover:border-sky-300/45 transition-colors duration-300 pointer-events-none"
+                  className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/72 to-navy-900/55 group-hover:from-navy-950/85 group-hover:via-navy-900/62 group-hover:to-navy-800/45 transition-all duration-300"
                 />
 
                 {/* Centered Counter + Label Stack */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2.5 sm:px-5">
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3 sm:px-5">
                   <CountUp
                     target={item.count}
-                    className="font-mono text-2xl sm:text-4xl lg:text-[44px] font-bold text-sky-300 tracking-tight leading-none drop-shadow-sm"
+                    className="font-mono text-2xl sm:text-4xl lg:text-[42px] font-bold text-sky-300 tracking-tight leading-none"
                   />
-                  <h3 className="mt-1.5 sm:mt-3 font-display text-xs sm:text-base lg:text-lg font-bold text-white leading-snug tracking-wide">
+                  <h3 className="mt-1.5 sm:mt-2.5 font-display text-xs sm:text-[15px] lg:text-base font-bold text-white leading-snug">
                     {item.label}
                   </h3>
-                  <p className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs font-medium text-sky-100/80 line-clamp-1">
+                  <p className="mt-0.5 sm:mt-1 text-[10.5px] sm:text-xs font-medium text-sky-100/80 line-clamp-1">
                     {item.sublabel}
                   </p>
-                  <span className="hidden sm:inline-flex mt-3 items-center gap-1 text-[11px] font-display font-semibold uppercase tracking-wider text-sky-200 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                  <span className="hidden sm:inline-flex mt-2.5 items-center gap-1 text-[11px] font-display font-semibold uppercase tracking-wider text-sky-200 opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
                     View Details
                     <ArrowRight className="w-3 h-3" aria-hidden="true" />
                   </span>
@@ -155,8 +149,8 @@ function ProjectsCounterGridContent() {
         </div>
 
         {/* Dated Transparency Footer Bar */}
-        <Reveal variant="fade-up" delay={180} className="mt-10 text-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-4 px-5 py-2.5 rounded-full bg-white border border-navy-100 shadow-xs text-xs sm:text-sm">
+        <Reveal variant="fade-up" delay={140} className="mt-10 text-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 px-5 py-2.5 rounded-full bg-white border border-gray-200 shadow-xs text-xs sm:text-sm">
             <span className="inline-flex items-center gap-2 font-semibold text-navy-900">
               <CalendarCheck2 className="w-4 h-4 text-sky-600" aria-hidden="true" />
               Verified Field Data &bull; Updated Dec 2026

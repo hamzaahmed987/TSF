@@ -151,7 +151,6 @@ function QuickDonateBoxContent() {
   const [frequency, setFrequency] = React.useState<"one-time" | "monthly">("one-time");
   const [selectedCause, setSelectedCause] = React.useState<string>("dastarkhwan");
   const [fundType, setFundType] = React.useState<string>("zakat");
-  const [focusedAmount, setFocusedAmount] = React.useState(false);
 
   // Step 2: Donor details
   const [donorName, setDonorName] = React.useState("");
@@ -269,65 +268,58 @@ function QuickDonateBoxContent() {
       )}
       aria-labelledby="quick-donate-heading"
     >
-      <div className="max-w-[960px] mx-auto px-3 sm:px-4">
-        {/* JDC-Signature Floating Quick-Donate Card: gentle desktop overlap strictly in the wave space below DONATE NOW */}
+      <div className="max-w-[960px] mx-auto px-4 sm:px-6">
+        {/* JDC-Signature Floating Quick-Donate Card */}
         <div
           className={cn(
-            "relative bg-white rounded-[18px] sm:rounded-[20px] border border-navy-100/90 px-4 py-6 sm:px-10 sm:pt-11 sm:pb-8",
-            HERO_FULL_IMAGE_MODE ? "mt-0 lg:-mt-12 xl:-mt-14" : "-mt-[116px]"
+            "relative bg-white rounded-2xl border border-gray-200/90 px-4 py-6 sm:px-9 sm:pt-10 sm:pb-8 shadow-float-card",
+            HERO_FULL_IMAGE_MODE ? "mt-2 lg:-mt-12 xl:-mt-14" : "-mt-[116px]"
           )}
-          style={{
-            boxShadow:
-              "0 14px 42px -6px rgba(10, 37, 64, 0.22), 0 4px 12px -2px rgba(10, 37, 64, 0.1)",
-          }}
         >
-          {/* Subtle Monochrome Watermark Motif */}
+          {/* Subtle Architectural Corner Accent (replaces heavy circular watermark) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[20px] overflow-hidden opacity-[0.04]"
-          >
-            <div className="absolute -right-10 -bottom-10 w-80 h-80 rounded-full border-[26px] border-navy-900" />
-            <div className="absolute right-12 top-6 w-48 h-48 rounded-full border-[14px] border-sky-600" />
-          </div>
+            className="pointer-events-none absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r from-navy-900 via-sky-500 to-navy-900"
+          />
 
-          {/* Signature Overlapping Circular Corner Badge */}
+          {/* Signature Overlapping Circular Corner Seal (clean, stationary, non-intrusive) */}
           <div
             aria-hidden="true"
-            className="hidden md:flex absolute rounded-full bg-trust-badge border-4 border-white shadow-navy-lg flex-col items-center justify-center text-center px-4 animate-bob z-30"
+            className="hidden md:flex absolute rounded-full bg-trust-badge border-[3px] border-white shadow-navy flex-col items-center justify-center text-center px-3.5 z-30"
             style={{
-              width: HERO_FULL_IMAGE_MODE ? "136px" : "152px",
-              height: HERO_FULL_IMAGE_MODE ? "136px" : "152px",
-              top: HERO_FULL_IMAGE_MODE ? "-26px" : "-42px",
-              left: HERO_FULL_IMAGE_MODE ? "-36px" : "-54px",
+              width: HERO_FULL_IMAGE_MODE ? "128px" : "140px",
+              height: HERO_FULL_IMAGE_MODE ? "128px" : "140px",
+              top: HERO_FULL_IMAGE_MODE ? "-22px" : "-36px",
+              left: HERO_FULL_IMAGE_MODE ? "-32px" : "-46px",
             }}
           >
-            <Heart className="w-5 h-5 text-sky-300 fill-sky-300/30 mb-1.5 shrink-0" />
-            <span className="font-display text-[11.5px] font-semibold uppercase tracking-wide text-sky-200 leading-snug">
+            <Heart className="w-4 h-4 text-sky-300 fill-sky-300/30 mb-1 shrink-0" />
+            <span className="font-display text-[10.5px] font-semibold uppercase tracking-wide text-sky-100 leading-snug">
               Your Donation Is Just a Click Away
             </span>
           </div>
 
           <div className="relative z-10 md:pl-16 lg:pl-20">
             {/* Animated Typewriter Header */}
-            <div className="text-center mb-6">
+            <div className="text-center mb-5 sm:mb-6">
               <h2
                 id="quick-donate-heading"
-                className="font-display text-lg sm:text-xl text-navy-900 font-semibold min-h-[32px]"
+                className="font-display text-base sm:text-xl text-navy-900 font-semibold min-h-[28px] sm:min-h-[32px]"
               >
-                <span className="text-navy-900 font-extrabold text-xl sm:text-2xl">
+                <span className="text-navy-900 font-bold text-lg sm:text-2xl">
                   You
                 </span>{" "}
                 <TypewriterText
                   phrases={TYPEWRITER_PHRASES}
-                  className="text-gray-700 font-normal text-sm sm:text-base"
+                  className="text-gray-600 font-normal text-sm sm:text-base"
                   cursorClassName="bg-sky-500"
                 />
               </h2>
             </div>
 
-            {/* 3-Step Chevron Progress Stepper */}
+            {/* 3-Step Progress Stepper */}
             <div
-              className="grid grid-cols-3 gap-1 sm:gap-2 max-w-[680px] mx-auto mb-5 sm:mb-7"
+              className="grid grid-cols-3 gap-1.5 sm:gap-2 max-w-[680px] mx-auto mb-6"
               role="tablist"
               aria-label="Donation Steps"
             >
@@ -440,12 +432,7 @@ function QuickDonateBoxContent() {
                         value={amount}
                         onChange={(e) => setAmount(e.target.value)}
                         placeholder="5000"
-                        className={cn(
-                          "w-full h-12 pl-16 pr-4 rounded-lg border-2 border-gray-200 bg-white font-mono text-lg font-bold text-navy-900 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all",
-                          focusedAmount && "animate-shimmer bg-gradient-to-r from-sky-50 via-white to-sky-50 bg-[length:200%_100%]"
-                        )}
-                        onFocus={() => setFocusedAmount(true)}
-                        onBlur={() => setFocusedAmount(false)}
+                        className="w-full h-12 pl-16 pr-4 rounded-lg border border-gray-300 bg-white font-mono text-lg font-bold text-navy-900 focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 transition-all"
                       />
                     </div>
                   </div>
@@ -459,7 +446,7 @@ function QuickDonateBoxContent() {
                           type="button"
                           onClick={() => setAmount(String(preset))}
                           className={cn(
-                            "px-3.5 py-1.5 rounded-md font-mono text-xs font-bold border transition-all cursor-pointer",
+                            "px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold border transition-all cursor-pointer",
                             active
                               ? "bg-navy-900 text-white border-navy-900 shadow-xs"
                               : "bg-surface text-navy-800 border-gray-200 hover:border-sky-400 hover:bg-sky-50"
@@ -467,7 +454,7 @@ function QuickDonateBoxContent() {
                         >
                           Rs {preset.toLocaleString()}
                           {preset === 9000 && (
-                            <span className="ml-1 font-display text-[10px] text-sky-400">
+                            <span className={cn("ml-1 font-display text-[10px]", active ? "text-sky-200" : "text-sky-600")}>
                               (1 Family)
                             </span>
                           )}
@@ -477,7 +464,7 @@ function QuickDonateBoxContent() {
                   </div>
 
                   {/* Live Real-Time Impact Translator Pill */}
-                  <div className="px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-[13px] font-medium text-navy-900 flex items-center justify-center gap-2 animate-pulse-ring">
+                  <div className="px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200/80 text-xs sm:text-[13px] font-medium text-navy-900 flex items-center justify-center gap-2">
                     <Sparkles className="w-4 h-4 text-sky-600 shrink-0" aria-hidden="true" />
                     <span>{impactPreview}</span>
                   </div>
@@ -551,7 +538,7 @@ function QuickDonateBoxContent() {
                   <button
                     type="button"
                     onClick={handleStep1Next}
-                    className="inline-flex items-center justify-center gap-1.5 min-w-[180px] px-8 py-3 rounded-[5px] bg-navy-900 hover:bg-sky-600 text-white font-display font-bold text-sm shadow-md transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 min-w-[200px] px-8 py-3 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-display font-semibold text-sm shadow-sm hover:shadow-md transition-all cursor-pointer"
                   >
                     Continue &bull; Rs {numericAmount.toLocaleString()}
                     <ChevronRight className="w-4 h-4" aria-hidden="true" />
@@ -627,7 +614,7 @@ function QuickDonateBoxContent() {
                   <button
                     type="button"
                     onClick={() => setStep(1)}
-                    className="inline-flex items-center gap-1 px-5 py-2.5 rounded-[5px] border border-gray-300 text-navy-800 hover:bg-gray-50 font-display font-semibold text-sm transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-5 py-2.5 rounded-lg border border-gray-300 text-navy-800 hover:bg-surface font-display font-semibold text-sm transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     Back
@@ -635,7 +622,7 @@ function QuickDonateBoxContent() {
                   <button
                     type="button"
                     onClick={handleStep2Next}
-                    className="inline-flex items-center gap-1.5 px-7 py-2.5 rounded-[5px] bg-navy-900 hover:bg-sky-600 text-white font-display font-bold text-sm transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-7 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-display font-semibold text-sm shadow-sm transition-all cursor-pointer"
                   >
                     Continue to Payment
                     <ChevronRight className="w-4 h-4" />
@@ -738,7 +725,7 @@ function QuickDonateBoxContent() {
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="inline-flex items-center gap-1 px-5 py-2.5 rounded-[5px] border border-gray-300 text-navy-800 hover:bg-gray-50 font-display font-semibold text-sm transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-5 py-2.5 rounded-lg border border-gray-300 text-navy-800 hover:bg-surface font-display font-semibold text-sm transition-colors cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     Back
@@ -746,7 +733,7 @@ function QuickDonateBoxContent() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex items-center justify-center gap-2 px-8 py-2.5 rounded-[5px] bg-sky-500 hover:bg-navy-900 text-white font-display font-bold text-sm shadow-md transition-all disabled:opacity-60 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-8 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-display font-semibold text-sm shadow-sm transition-all disabled:opacity-60 cursor-pointer"
                   >
                     {isSubmitting ? "Generating Receipt ID..." : "Generate Donation ID & Confirm"}
                   </button>
@@ -782,14 +769,14 @@ function QuickDonateBoxContent() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] bg-navy-900 hover:bg-sky-600 text-white font-display text-sm font-bold shadow-sm transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-navy-900 hover:bg-sky-600 text-white font-display text-sm font-semibold shadow-sm transition-colors"
                   >
                     <MessageCircle className="w-4 h-4 text-sky-300" />
                     Send Transfer Slip on WhatsApp
                   </a>
                   <Link
                     href={`/track?id=${encodeURIComponent(donationId)}`}
-                    className="inline-flex items-center gap-1.5 px-5 py-3 rounded-[6px] bg-sky-500 hover:bg-sky-600 text-white font-display text-sm font-bold transition-colors"
+                    className="inline-flex items-center gap-1.5 px-5 py-3 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-display text-sm font-semibold transition-colors"
                   >
                     Track Live Status
                     <ChevronRight className="w-4 h-4" />
@@ -797,7 +784,7 @@ function QuickDonateBoxContent() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="px-5 py-3 rounded-[6px] border border-gray-300 text-navy-900 hover:bg-surface font-display text-sm font-semibold transition-colors cursor-pointer"
+                    className="px-5 py-3 rounded-lg border border-gray-300 text-navy-900 hover:bg-surface font-display text-sm font-semibold transition-colors cursor-pointer"
                   >
                     Make Another Donation
                   </button>
@@ -807,13 +794,13 @@ function QuickDonateBoxContent() {
 
             {/* Bottom Divider + Full Donation Portal & Zakat Calculator CTA */}
             <div className="mt-7 pt-5 border-t border-gray-200/80 text-center space-y-3">
-              <p className="font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.08em] text-navy-900">
+              <p className="font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.08em] text-navy-800">
                 Need a Zakat Calculator or Full Donation Portal?
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/donate"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-[8px] bg-sky-500 hover:bg-navy-900 text-white font-display font-semibold text-xs sm:text-sm shadow-md transition-all duration-300 hover:scale-[1.02]"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-display font-semibold text-xs sm:text-sm shadow-sm transition-all duration-200"
                 >
                   <Heart className="w-4 h-4 fill-white/25" aria-hidden="true" />
                   Open Full Donation Portal &amp; Zakat Calculator
@@ -821,7 +808,7 @@ function QuickDonateBoxContent() {
                 </Link>
                 <Link
                   href="/sponsor-family"
-                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-[8px] border border-navy-200 text-navy-900 hover:bg-sky-50 font-display font-semibold text-xs sm:text-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-lg border border-navy-200 text-navy-900 hover:bg-sky-50 font-display font-semibold text-xs sm:text-sm transition-colors"
                 >
                   Adopt a Family (Rs 9,000/mo)
                 </Link>

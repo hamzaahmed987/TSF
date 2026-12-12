@@ -7,7 +7,7 @@ import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { SectionRibbon } from "@/components/ui/section-ribbon";
 import { Reveal } from "@/components/ui/reveal";
 
-const SEGMENT_HEX = ["#0A2540", "#4A93C7", "#94A3B8"] as const;
+const SEGMENT_HEX = ["#0A2540", "#3182CE", "#94A3B8"] as const;
 
 function TransparencyMoneyUsageContent() {
   const radius = 38;

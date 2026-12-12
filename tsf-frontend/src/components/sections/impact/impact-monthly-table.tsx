@@ -134,7 +134,7 @@ function ImpactMonthlyTableContent() {
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-[5px] bg-navy-900 hover:bg-sky-600 text-white font-display text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-900 hover:bg-sky-600 text-white font-display text-xs font-semibold shadow-xs transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               Export Ledger (CSV)

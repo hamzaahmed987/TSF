@@ -67,10 +67,10 @@ const MEDIA_UPDATES: MediaUpdate[] = [
 function NewsSectionContent() {
   return (
     <section
-      className="bg-white py-10 lg:py-20"
+      className="bg-surface py-12 lg:py-20 border-t border-gray-200/70"
       aria-labelledby="news-heading"
     >
-      <div className="max-w-[1200px] mx-auto px-4">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <SectionRibbon
           id="news-heading"
           prefix="Media"
@@ -79,10 +79,10 @@ function NewsSectionContent() {
         />
 
         {/* Horizontal swipe cards on mobile; 3-column grid on md+ */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-6 lg:gap-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 gap-4 pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-6 lg:gap-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {MEDIA_UPDATES.map((item, idx) => (
-            <Reveal key={item.id} variant="fade-up" delay={idx * 90} className="h-full shrink-0 w-[82vw] max-w-[330px] md:w-auto md:max-w-none snap-start">
-              <article className="group h-full flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-sky-300 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
+            <Reveal key={item.id} variant="fade-up" delay={idx * 80} className="h-full shrink-0 w-[82vw] max-w-[330px] md:w-auto md:max-w-none snap-start">
+              <article className="group h-full flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg hover:border-sky-300 hover:-translate-y-1 transition-all duration-300 overflow-hidden">
                 {/* Media Photo */}
                 <div className="relative aspect-[16/10] overflow-hidden bg-navy-900">
                   <SmartImage
@@ -95,7 +95,7 @@ function NewsSectionContent() {
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-transparent"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-navy-900/90 text-white font-display text-[10px] font-bold uppercase tracking-wider">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-navy-900/90 text-white font-display text-[10px] font-bold uppercase tracking-wider">
                     {item.category}
                   </span>
                   {item.type === "video" && (
@@ -148,7 +148,7 @@ function NewsSectionContent() {
         </div>
 
         {/* View All Updates CTA */}
-        <Reveal variant="fade-up" delay={180} className="mt-10 text-center">
+        <Reveal variant="fade-up" delay={140} className="mt-10 text-center">
           <Link href="/impact" className="btn-trust-outline px-7 py-2.5 text-sm">
             View All Reports &amp; Field Updates
             <ArrowRight className="w-4 h-4" aria-hidden="true" />

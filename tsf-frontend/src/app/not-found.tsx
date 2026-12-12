@@ -1,72 +1,58 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable no-unused-expressions */
-
-import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-navy-900 text-white overflow-x-clip">
+    <div className="min-h-[70vh] flex flex-col items-center justify-center bg-trust-ribbon text-white overflow-x-clip px-4 sm:px-6">
       <section
-        className="relative py-20 lg:py-32 px-4 max-w-[920px] w-full text-center"
+        className="relative py-16 lg:py-24 max-w-[720px] w-full text-center"
         aria-label="404 - Page Not Found"
       >
-        {/* Not Found Illustration / Icon */}
-        <div className="w-32 h-32 mx-auto mb-10 rounded-2xl bg-navy-800 flex items-center justify-center mx-auto">
+        <div className="w-24 h-24 mx-auto mb-8 rounded-2xl bg-white shadow-navy flex items-center justify-center p-3">
           <Image
             src="/images/logo/TSF-LOGO.png"
             alt="Tarannum Saeed Foundation"
-            width={64}
-            height={42}
-            className="h-12 w-auto"
+            width={72}
+            height={48}
+            className="w-full h-auto object-contain"
           />
         </div>
 
-        {/* Heading */}
-        <h1
-          className="font-display text-4xl sm:text-5xl lg:text-[36px] font-bold text-white leading-[1.2] mb-4"
-        >
-          Oops! Page Not Found
+        <span className="inline-block font-mono text-xs font-bold uppercase tracking-[0.16em] text-sky-300 mb-3">
+          404 &bull; Page Not Found
+        </span>
+
+        <h1 className="font-display text-3xl sm:text-4xl font-bold text-white leading-tight mb-4">
+          We Couldn&apos;t Find That Page
         </h1>
 
-        {/* Description */}
-        <p
-          className="font-sans text-lg sm:text-base text-sky-100/90 max-w-xl mx-auto mb-10 leading-relaxed"
-        >
-          We're sorry, but the page you're looking for doesn't exist or may have been moved.
+        <p className="font-sans text-sm sm:text-base text-sky-100/85 max-w-lg mx-auto mb-8 leading-relaxed">
+          The page you are looking for may have moved or does not exist. Explore
+          our verified programmes or return to the homepage below.
         </p>
 
-        {/* Navigation Links */}
-        <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 pt-10 animate-slide-up">
+        <div className="flex flex-wrap items-center justify-center gap-3.5 animate-slide-up">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] bg-sky-500 hover:bg-sky-400 text-white font-display font-bold text-sm tracking-wide shadow-lg shadow-sky-500/30 transition-all duration-300 hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-display font-semibold text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5"
           >
             Return to Home
           </Link>
 
           <Link
-            href="/about"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5"
+            href="/programmes"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm transition-all duration-200"
           >
-            About TSF
+            Our Programmes
           </Link>
 
           <Link
             href="/impact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm transition-all duration-200"
           >
             Impact Dashboard
           </Link>
         </div>
-
-        {/* Footer reference */}
-        <p
-          className="mt-10 text-sm text-sky-200/80 leading-relaxed"
-        >
-          © 2026 Tarannum Saeed Foundation. All rights reserved.
-        </p>
       </section>
     </div>
   );

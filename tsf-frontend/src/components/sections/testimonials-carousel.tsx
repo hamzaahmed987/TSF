@@ -16,10 +16,10 @@ function TestimonialsCarouselContent() {
 
   return (
     <section
-      className="bg-surface py-10 lg:py-20 border-t border-gray-200/70"
+      className="bg-white py-12 lg:py-20 border-t border-gray-200/70"
       aria-labelledby="testimonials-heading"
     >
-      <div className="max-w-[1200px] mx-auto px-4">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <SectionRibbon
           id="testimonials-heading"
           prefix="Community"
@@ -30,16 +30,16 @@ function TestimonialsCarouselContent() {
         <Reveal variant="fade-up" delay={80}>
           <div className="relative">
             {/* Cards Track */}
-            <div ref={trackRef} className="carousel-track py-2" role="list">
+            <div ref={trackRef} className="carousel-track scroll-px-4 -mx-4 px-4 sm:mx-0 sm:px-0 py-2" role="list">
               {TESTIMONIALS.map((item) => (
                 <article
                   key={item.id}
                   role="listitem"
-                  className="carousel-slide bg-white rounded-xl border border-gray-200 p-6 sm:p-7 shadow-sm hover:shadow-lg hover:border-sky-300 transition-all duration-300 flex flex-col justify-between"
+                  className="carousel-slide bg-surface rounded-xl border border-gray-200 p-6 sm:p-7 shadow-xs hover:shadow-md hover:bg-white hover:border-sky-300 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+                      <div className="w-10 h-10 rounded-lg bg-white border border-sky-200 flex items-center justify-center text-sky-600 shadow-2xs">
                         <Quote className="w-5 h-5" aria-hidden="true" />
                       </div>
                       {item.programme && (
@@ -54,8 +54,8 @@ function TestimonialsCarouselContent() {
                     </blockquote>
                   </div>
 
-                  <div className="pt-4 border-t border-gray-100 flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-full bg-navy-900 text-sky-200 font-display font-bold text-base flex items-center justify-center shrink-0">
+                  <div className="pt-4 border-t border-gray-200/70 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-full bg-navy-900 text-sky-200 font-display font-bold text-sm flex items-center justify-center shrink-0">
                       {item.name.charAt(0)}
                     </div>
                     <div className="min-w-0">
@@ -81,7 +81,7 @@ function TestimonialsCarouselContent() {
                 type="button"
                 onClick={() => scrollTrack(-380)}
                 aria-label="Previous testimonial"
-                className="w-10 h-10 rounded-full bg-white border border-gray-300 text-navy-900 hover:bg-navy-900 hover:text-white hover:border-navy-900 flex items-center justify-center shadow-2xs transition-colors"
+                className="w-10 h-10 rounded-full bg-white border border-gray-300 text-navy-900 hover:bg-navy-900 hover:text-white hover:border-navy-900 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -89,7 +89,7 @@ function TestimonialsCarouselContent() {
                 type="button"
                 onClick={() => scrollTrack(380)}
                 aria-label="Next testimonial"
-                className="w-10 h-10 rounded-full bg-white border border-gray-300 text-navy-900 hover:bg-navy-900 hover:text-white hover:border-navy-900 flex items-center justify-center shadow-2xs transition-colors"
+                className="w-10 h-10 rounded-full bg-white border border-gray-300 text-navy-900 hover:bg-navy-900 hover:text-white hover:border-navy-900 flex items-center justify-center shadow-xs transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" aria-hidden="true" />
               </button>

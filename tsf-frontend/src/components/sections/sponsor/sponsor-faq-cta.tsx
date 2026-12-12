@@ -103,14 +103,14 @@ function SponsorFaqCtaContent() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
                 href={`tel:${CONTACT.phoneRaw}`}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-[5px] bg-sky-500 hover:bg-sky-400 text-white font-display font-bold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-display font-semibold text-sm transition-colors"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" />
                 Call {CONTACT.phone}
               </a>
               <Link
                 href="/transparency"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-[5px] bg-white text-navy-900 hover:bg-sky-50 font-display font-semibold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-navy-900 hover:bg-sky-50 font-display font-semibold text-sm transition-colors"
               >
                 Verify Bank Accounts
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

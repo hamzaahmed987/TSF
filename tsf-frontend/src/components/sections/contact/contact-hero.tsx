@@ -124,14 +124,9 @@ function ContactHeroContent() {
       </section>
 
       {/* Overlapping Floating 4-Channel Quick Contact Strip */}
-      <div className="relative z-20 max-w-[1170px] mx-auto px-4 pb-8">
+      <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-6 pb-8">
         <div
-          className="bg-white rounded-[18px] border border-navy-100/90 p-4 sm:p-5"
-          style={{
-            marginTop: "-86px",
-            boxShadow:
-              "0 12px 36px -6px rgba(10, 37, 64, 0.22), 0 4px 12px -2px rgba(10, 37, 64, 0.1)",
-          }}
+          className="bg-white rounded-2xl border border-gray-200/90 p-4 sm:p-5 shadow-float-card -mt-[78px]"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {quickChannels.map((item) => {

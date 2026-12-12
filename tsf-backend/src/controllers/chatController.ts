@@ -7,21 +7,17 @@ import type { ChatMessageInput } from '../validators/chat.validator';
 const AI_TIMEOUT_MS = 30_000;
 
 export async function sendMessage(req: Request, res: Response): Promise<void> {
-  if (!req.user?.id) {
-    throw new UnauthorizedError('Authentication required');
-  }
-
   const { message, conversationId } = req.body as ChatMessageInput;
 
   try {
-    const response = await fetch(`${config.aiServiceUrl}/chat`, {
+    const response = await fetch(`${config.aiServiceUrl}/api/chat/simple`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(AI_TIMEOUT_MS),
       body: JSON.stringify({
         message,
         conversation_id: conversationId ?? null,
-        user_id: req.user.id,
+        user_id: req.user?.id ?? "anonymous",
       }),
     });
 
@@ -56,8 +52,8 @@ export async function getConversation(req: Request, res: Response): Promise<void
   const id = validatedParams?.id ?? String(req.params.id);
 
   try {
-    const url = new URL(`${config.aiServiceUrl}/conversations/${encodeURIComponent(id)}`);
-    url.searchParams.set('userId', req.user.id);
+    const url = new URL(`${config.aiServiceUrl}/api/chat/conversations/${encodeURIComponent(id)}/messages`);
+    url.searchParams.set('userId', req.user?.id ?? "anonymous");
 
     const response = await fetch(url.toString(), {
       signal: AbortSignal.timeout(AI_TIMEOUT_MS),

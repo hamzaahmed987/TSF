@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { sendMessage, getConversation } from '../controllers/chatController';
-import { authenticate } from '../middleware/auth';
+import { optionalAuth } from '../middleware/auth';
 import { validate } from '../middleware/validate';
 import {
   chatConversationParamsSchema,
@@ -9,10 +9,10 @@ import {
 
 const router = Router();
 
-router.post('/', authenticate, validate({ body: chatMessageSchema }), sendMessage);
+router.post('/', optionalAuth, validate({ body: chatMessageSchema }), sendMessage);
 router.get(
   '/:id',
-  authenticate,
+  optionalAuth,
   validate({ params: chatConversationParamsSchema }),
   getConversation
 );

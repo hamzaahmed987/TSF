@@ -2,16 +2,16 @@
 # Routes user input to the right agent.
 
 from typing import Any, Dict, Optional
-from agents.agent import DonationAgent
-import structlog
+from src.agents.tsf_support_agent import TSFSupportAgent
+from src.core.logging import get_logger
 
-logger = structlog.get_logger("orchestrator")
+logger = get_logger("orchestrator")
 
 
 class Orchestrator:
     def __init__(self):
         self.agents: Dict[str, Any] = {
-            "donation": DonationAgent(),
+            "donation": TSFSupportAgent(),
         }
         self.default_agent = "donation"
 

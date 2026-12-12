@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { StickyMobileBar } from "@/components/layout/sticky-mobile-bar";
+import FloatingChatAssistant from "@/components/layout/floating-chat-assistant";
 
-const CHROMELESS_PREFIXES = ["/admin", "/login"];
+const CHROMELESS_PREFIXES = ["/admin", "/login", "/chat"];
 
 function SiteChromeInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -26,6 +27,7 @@ function SiteChromeInner({ children }: { children: React.ReactNode }) {
       </main>
       <Footer />
       <StickyMobileBar />
+      <FloatingChatAssistant />
     </>
   );
 }

@@ -37,28 +37,28 @@ const SERVICE_ITEMS = [
 function ServicesStripContent() {
   return (
     <section
-      className="bg-white py-5 lg:py-9 border-t border-gray-100 overflow-hidden"
+      className="bg-white py-6 lg:py-10 border-t border-gray-100 overflow-hidden"
       aria-label="TSF Programmes and Services"
     >
-      <div className="max-w-[1380px] mx-auto px-4">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <Reveal variant="fade-up" duration={550}>
-          {/* Single-row horizontal swipe strip on mobile (Saylani-style); full responsive grid on sm+ */}
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-12 sm:gap-y-6 sm:gap-x-3 items-start sm:justify-items-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {/* Horizontal swipe strip on mobile; balanced 4/6/12 grid on sm+ */}
+          <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 gap-3.5 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-12 sm:gap-y-6 sm:gap-x-2.5 items-start sm:justify-items-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {SERVICE_ITEMS.map((item) => {
               const Icon = item.icon;
               return (
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="group flex flex-col items-center text-center shrink-0 w-[78px] sm:w-full sm:max-w-[104px] snap-start focus:outline-none"
+                  className="group flex flex-col items-center text-center shrink-0 w-[78px] sm:w-full sm:max-w-[96px] snap-start focus:outline-none"
                 >
-                  <div className="w-[52px] h-[52px] sm:w-[68px] sm:h-[68px] rounded-full bg-navy-900 text-white flex items-center justify-center shadow-md ring-4 ring-sky-50 group-hover:bg-sky-500 group-hover:ring-sky-100 group-hover:-translate-y-1.5 group-hover:shadow-lg transition-all duration-300">
+                  <div className="w-[54px] h-[54px] sm:w-[62px] sm:h-[62px] rounded-full bg-navy-900 text-white flex items-center justify-center shadow-sm border border-navy-800 ring-4 ring-sky-50/80 group-hover:bg-sky-500 group-hover:border-sky-500 group-hover:ring-sky-100 group-hover:-translate-y-1 group-hover:shadow-md transition-all duration-200">
                     <Icon
-                      className="w-5 h-5 sm:w-7 sm:h-7 stroke-[1.85] transition-transform duration-300 group-hover:scale-110"
+                      className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.85] transition-transform duration-200 group-hover:scale-105"
                       aria-hidden="true"
                     />
                   </div>
-                  <span className="mt-2 font-display text-[10px] sm:text-[11px] font-semibold uppercase tracking-wide text-navy-900 group-hover:text-sky-600 leading-[1.2] transition-colors">
+                  <span className="mt-2.5 font-display text-[10.5px] sm:text-[11px] font-semibold text-navy-900 group-hover:text-sky-600 leading-[1.25] transition-colors">
                     {item.label}
                   </span>
                 </Link>

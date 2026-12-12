@@ -23,10 +23,10 @@ function FeaturedCampaignsCarouselContent() {
 
   return (
     <section
-      className="bg-white py-10 lg:py-20 border-b border-gray-100"
+      className="bg-white py-12 lg:py-20"
       aria-labelledby="campaigns-heading"
     >
-      <div className="max-w-[1200px] mx-auto px-4">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <SectionRibbon
           id="campaigns-heading"
           prefix="Active"
@@ -35,12 +35,12 @@ function FeaturedCampaignsCarouselContent() {
         />
 
         {/* Horizontal swipe cards on mobile; 2-col / 4-col grid on sm+ */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5 lg:gap-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CAMPAIGNS.map((campaign, idx) => {
             const pct = getProgress(campaign);
             return (
-              <Reveal key={campaign.id} variant="fade-up" delay={idx * 80} className="h-full shrink-0 w-[82vw] max-w-[320px] sm:w-auto sm:max-w-none snap-start">
-                <article className="group h-full flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-xl hover:border-sky-300 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
+              <Reveal key={campaign.id} variant="fade-up" delay={idx * 70} className="h-full shrink-0 w-[82vw] max-w-[320px] sm:w-auto sm:max-w-none snap-start">
+                <article className="group h-full flex flex-col bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg hover:border-sky-300 hover:-translate-y-1 transition-all duration-300 overflow-hidden">
                   {/* Campaign Photo Header */}
                   <div className="relative aspect-[16/10] overflow-hidden bg-navy-900">
                     <SmartImage
@@ -57,12 +57,12 @@ function FeaturedCampaignsCarouselContent() {
                     />
 
                     {/* Category Pill */}
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-navy-900/90 text-white font-display text-[10px] font-bold uppercase tracking-wider backdrop-blur-xs">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-navy-900/90 text-white font-display text-[10px] font-bold uppercase tracking-wider backdrop-blur-xs">
                       {campaign.category}
                     </span>
 
                     {/* Days Left Pill */}
-                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/95 text-navy-900 font-display text-[10px] font-bold shadow-xs">
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/95 text-navy-900 font-display text-[10px] font-bold shadow-xs">
                       <Clock className="w-3 h-3 text-sky-600" aria-hidden="true" />
                       {campaign.daysLeft}d left
                     </span>
@@ -88,13 +88,13 @@ function FeaturedCampaignsCarouselContent() {
                         </div>
                         <div className="text-right">
                           <span className="text-gray-500 block text-[11px]">Goal</span>
-                          <span className="font-mono font-semibold text-gray-700">
+                          <span className="font-mono font-semibold text-gray-600">
                             Rs {campaign.goal.toLocaleString()}
                           </span>
                         </div>
                       </div>
 
-                      <div className="w-full h-2 rounded-full bg-sky-100 overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-sky-100 overflow-hidden">
                         <div
                           className="h-full rounded-full bg-gradient-to-r from-navy-900 to-sky-500 transition-all duration-700"
                           style={{ width: `${pct}%` }}
@@ -115,7 +115,7 @@ function FeaturedCampaignsCarouselContent() {
                     {/* CTA */}
                     <Link
                       href={`/donate?cause=${campaign.category.toLowerCase()}`}
-                      className="mt-5 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-[5px] bg-navy-900 hover:bg-sky-600 text-white font-display font-semibold text-xs sm:text-sm transition-all duration-200"
+                      className="mt-5 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-lg bg-navy-900 hover:bg-sky-600 text-white font-display font-semibold text-xs sm:text-sm transition-colors duration-200"
                     >
                       Donate Now
                       <ChevronRight
@@ -131,7 +131,7 @@ function FeaturedCampaignsCarouselContent() {
         </div>
 
         {/* View All Programmes Link */}
-        <Reveal variant="fade-up" delay={180} className="mt-10 text-center">
+        <Reveal variant="fade-up" delay={140} className="mt-10 text-center">
           <Link href="/programmes" className="btn-trust-outline px-7 py-2.5 text-sm">
             Explore All Four TSF Programmes
             <ChevronRight className="w-4 h-4" aria-hidden="true" />

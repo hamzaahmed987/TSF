@@ -46,7 +46,7 @@ function ContactCTAContent() {
               <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
                 <Link
                   href="/donate"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-[6px] bg-sky-500 hover:bg-sky-400 text-white font-display font-bold text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5 group"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-display font-semibold text-sm sm:text-base shadow-md transition-all hover:-translate-y-0.5 group"
                 >
                   <Heart className="w-4 h-4 fill-white/30" aria-hidden="true" />
                   Donate Now
@@ -57,14 +57,14 @@ function ContactCTAContent() {
                 </Link>
                 <Link
                   href="/apply"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] bg-white text-navy-900 hover:bg-sky-50 font-display font-semibold text-sm sm:text-base shadow-sm transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white text-navy-900 hover:bg-sky-50 font-display font-semibold text-sm sm:text-base shadow-sm transition-all hover:-translate-y-0.5"
                 >
                   <ClipboardList className="w-4 h-4 text-sky-600" aria-hidden="true" />
                   Apply for Help
                 </Link>
                 <Link
                   href="/volunteer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[6px] border border-white/35 text-white hover:bg-white/10 font-display font-semibold text-sm sm:text-base transition-all"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-white/30 text-white hover:bg-white/10 font-display font-semibold text-sm sm:text-base transition-all"
                 >
                   <Users className="w-4 h-4 text-sky-300" aria-hidden="true" />
                   Become a Volunteer

@@ -121,8 +121,8 @@ export function Footer() {
   return (
     <footer className="bg-trust-bar text-white" role="contentinfo">
       {/* Main Footer Body — Compact Accordion on Mobile, Full 3-Col JDC Layout on Desktop */}
-      <div className="max-w-[1170px] mx-auto px-4 pt-7 pb-6 lg:pt-0 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-8 pb-7 lg:pt-0 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
           {/* Column 1: Brand + Mission Bio + Socials */}
           <div className="lg:col-span-4 space-y-4 lg:space-y-5">
             {/* Desktop Hanging Vertical Logo Ribbon */}
@@ -227,7 +227,7 @@ export function Footer() {
               />
             </button>
 
-            <h2 className="hidden lg:block font-display text-2xl font-bold text-white mb-5">
+            <h2 className="hidden lg:block font-display text-lg font-bold text-white tracking-tight mb-5">
               Our Programmes
             </h2>
 
@@ -273,7 +273,7 @@ export function Footer() {
               </p>
               <form
                 onSubmit={handleSubscribe}
-                className="flex rounded-[5px] overflow-hidden shadow-[0_6px_24px_-8px_rgba(156,201,230,0.4)]"
+                className="flex rounded-lg overflow-hidden border border-white/15 shadow-sm focus-within:ring-2 focus-within:ring-sky-400/50"
               >
                 <label htmlFor="footer-email" className="sr-only">
                   Email Address
@@ -285,14 +285,14 @@ export function Footer() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address"
-                  className="flex-1 min-w-0 px-3.5 py-2.5 lg:py-3 bg-white text-navy-900 placeholder:text-navy-900/50 font-display text-xs lg:text-sm font-semibold focus:outline-none"
+                  className="flex-1 min-w-0 px-3.5 py-2.5 lg:py-3 bg-white text-navy-900 placeholder:text-navy-900/45 font-sans text-xs lg:text-sm font-medium focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={isSubscribing}
                   className="px-4 lg:px-5 py-2.5 lg:py-3 bg-sky-500 hover:bg-sky-400 text-white font-display text-xs font-bold uppercase tracking-wider transition-colors shrink-0 disabled:opacity-60 cursor-pointer"
                 >
-                  {isSubscribing ? "..." : "Submit"}
+                  {isSubscribing ? "..." : "Subscribe"}
                 </button>
               </form>
               {subscribed && (
@@ -322,7 +322,7 @@ export function Footer() {
                 />
               </button>
 
-              <h2 className="hidden lg:block font-display text-2xl font-bold text-white mb-4">
+              <h2 className="hidden lg:block font-display text-lg font-bold text-white tracking-tight mb-4">
                 Contact Info
               </h2>
 
@@ -373,7 +373,7 @@ export function Footer() {
 
       {/* Slim Bottom Copyright Strip (padded for fixed mobile bottom dock on < md) */}
       <div className="bg-navy-950 border-t border-white/10 pt-3.5 pb-[76px] md:pb-3.5">
-        <div className="max-w-[1170px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs font-medium text-sky-200/90">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs font-medium text-sky-200/85">
           <p className="text-center sm:text-left">
             &copy; 2026 {APP_CONFIG.name}. All rights reserved.
           </p>

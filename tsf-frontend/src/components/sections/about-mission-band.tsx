@@ -20,7 +20,7 @@ const DELIVERING_WORDS = [
 function AboutMissionBandContent() {
   return (
     <section
-      className="relative overflow-hidden py-12 lg:py-24 lg:min-h-[720px] flex items-center bg-navy-900"
+      className="relative overflow-hidden py-14 lg:py-24 flex items-center bg-navy-900"
       aria-labelledby="about-mission-heading"
     >
       {/* Full-bleed documentary background photo */}
@@ -36,21 +36,21 @@ function AboutMissionBandContent() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(96deg, rgba(6, 26, 46, 0.93) 0%, rgba(16, 49, 79, 0.88) 52%, rgba(58, 120, 168, 0.76) 100%)",
+              "linear-gradient(100deg, rgba(6, 24, 43, 0.94) 0%, rgba(10, 37, 64, 0.9) 54%, rgba(36, 104, 171, 0.78) 100%)",
           }}
         />
       </div>
 
       {/* Centered 2-Column Split with Crisp Vertical White Divider */}
-      <div className="relative z-10 w-full max-w-[1170px] mx-auto px-4">
+      <div className="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-12 items-center gap-10 lg:gap-0">
           {/* Left Column (right-aligned on desktop with 1px white right border like JDC) */}
           <Reveal
             variant="fade-left"
-            className="lg:col-span-5 lg:pr-14 lg:border-r lg:border-white/35 flex flex-col items-center text-center lg:items-end lg:text-right"
+            className="lg:col-span-5 lg:pr-12 xl:pr-14 lg:border-r lg:border-white/25 flex flex-col items-center text-center lg:items-end lg:text-right"
           >
             {/* Circular Documentary Portrait */}
-            <div className="w-28 h-28 sm:w-40 sm:h-40 lg:w-[180px] lg:h-[180px] rounded-full overflow-hidden border-4 border-white/90 shadow-2xl mb-4 sm:mb-6 bg-navy-800 shrink-0">
+            <div className="w-28 h-28 sm:w-36 sm:h-36 lg:w-[172px] lg:h-[172px] rounded-full overflow-hidden border-[3px] border-white/90 ring-4 ring-white/15 shadow-xl mb-5 bg-navy-800 shrink-0">
               <SmartImage
                 src={LANDING_IMAGES.aboutCircle}
                 fallbackSrc="/images/programmes/ration.jpg"
@@ -78,7 +78,7 @@ function AboutMissionBandContent() {
           <Reveal
             variant="fade-right"
             delay={120}
-            className="lg:col-span-7 lg:pl-14 space-y-5 text-center lg:text-left"
+            className="lg:col-span-7 lg:pl-12 xl:pl-14 space-y-5 text-center lg:text-left"
           >
             <p className="font-display text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] text-sky-300">
               About Tarannum Saeed Foundation (Trust)
@@ -114,17 +114,17 @@ function AboutMissionBandContent() {
             </div>
 
             {/* Secondary Trust Actions */}
-            <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <div className="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-[5px] bg-white text-navy-900 hover:bg-sky-100 font-display font-semibold text-sm shadow-lg transition-all duration-200 hover:-translate-y-0.5 group"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-navy-900 hover:bg-sky-50 font-display font-semibold text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5 group"
               >
                 Read Our Story
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/transparency"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-[5px] border border-white/35 text-white hover:bg-white/10 font-display font-semibold text-sm transition-all"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-white/30 text-white hover:bg-white/10 font-display font-semibold text-sm transition-all"
               >
                 <ShieldCheck className="w-4 h-4 text-sky-300" />
                 Public Transparency Ledger

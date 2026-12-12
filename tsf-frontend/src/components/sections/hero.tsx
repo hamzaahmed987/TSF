@@ -124,7 +124,7 @@ function HeroContent() {
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <a
               href="#quick-donate"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-[6px] bg-sky-500 hover:bg-sky-400 text-white font-display font-bold text-sm sm:text-base tracking-wide shadow-lg shadow-sky-500/30 transition-all duration-300 hover:-translate-y-0.5 group"
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-display font-semibold text-sm sm:text-base tracking-wide shadow-md transition-all duration-200 hover:-translate-y-0.5 group"
             >
               Donate Now
               <ArrowRight
@@ -134,7 +134,7 @@ function HeroContent() {
             </a>
             <Link
               href="/track"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm sm:text-base transition-all duration-200"
             >
               <ShieldCheck className="w-4 h-4 text-sky-300" aria-hidden="true" />
               Track Your Donation

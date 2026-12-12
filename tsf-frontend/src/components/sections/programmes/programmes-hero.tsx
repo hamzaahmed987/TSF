@@ -127,7 +127,7 @@ function ProgrammesHeroContent() {
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <Link
               href="/donate"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[6px] bg-sky-500 hover:bg-sky-400 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-sky-500/25 transition-all duration-300 hover:-translate-y-0.5 group"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-display font-semibold text-sm sm:text-base shadow-md transition-all duration-200 hover:-translate-y-0.5 group"
             >
               <Heart className="w-4 h-4 fill-white/30" aria-hidden="true" />
               Donate to a Programme
@@ -138,7 +138,7 @@ function ProgrammesHeroContent() {
             </Link>
             <Link
               href="/apply"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm sm:text-base transition-all duration-200"
             >
               <ClipboardList className="w-4 h-4 text-sky-300" aria-hidden="true" />
               Apply for Help
@@ -147,15 +147,10 @@ function ProgrammesHeroContent() {
         </div>
       </section>
 
-      {/* Overlapping Floating 4-Stage Pathway Strip (JDC Signature Negative-Margin Bridge) */}
-      <div className="relative z-20 max-w-[1170px] mx-auto px-4 pb-8">
+      {/* Overlapping Floating 4-Stage Pathway Strip */}
+      <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-6 pb-8">
         <div
-          className="bg-white rounded-[18px] border border-navy-100/90 p-4 sm:p-5"
-          style={{
-            marginTop: "-88px",
-            boxShadow:
-              "0 12px 36px -6px rgba(10, 37, 64, 0.22), 0 4px 12px -2px rgba(10, 37, 64, 0.1)",
-          }}
+          className="bg-white rounded-2xl border border-gray-200/90 p-4 sm:p-5 shadow-float-card -mt-[78px]"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {PATHWAY_STAGES.map((item) => {

@@ -92,7 +92,7 @@ function ProgrammesGridListingContent() {
       className="bg-white py-12 lg:py-16"
       aria-labelledby="programmes-listing-heading"
     >
-      <div className="max-w-[1170px] mx-auto px-4">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <SectionRibbon
           id="programmes-listing-heading"
           prefix="Our"
@@ -229,13 +229,13 @@ function ProgrammesGridListingContent() {
 
                       <div>
                         {/* Verified Monthly Stats Bar */}
-                        <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-xl bg-surface border border-gray-200/80 mb-6">
+                        <div className="grid grid-cols-3 gap-2 p-3 sm:p-3.5 rounded-xl bg-surface border border-gray-200/80 mb-6">
                           {programme.impactStats.map((stat) => (
-                            <div key={stat.label} className="text-center px-1">
-                              <span className="block font-mono text-lg sm:text-xl font-bold text-navy-900 leading-none">
+                            <div key={stat.label} className="text-center px-1 min-w-0">
+                              <span className="block font-mono text-sm sm:text-xl font-bold text-navy-900 leading-none truncate">
                                 {stat.value}
                               </span>
-                              <span className="block mt-1 text-[10.5px] sm:text-[11px] font-medium text-gray-600 leading-tight">
+                              <span className="block mt-1 text-[10px] sm:text-[11px] font-medium text-gray-600 leading-tight">
                                 {stat.label}
                               </span>
                             </div>
@@ -246,7 +246,7 @@ function ProgrammesGridListingContent() {
                         <div className="flex flex-wrap items-center gap-3">
                           <Link
                             href={`/programmes/${programme.id}`}
-                            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[5px] bg-navy-900 hover:bg-sky-600 text-white font-display font-semibold text-sm shadow-sm transition-all duration-200 group/btn"
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-display font-semibold text-sm shadow-sm transition-all duration-200 group/btn"
                           >
                             View Programme Details
                             <ArrowRight
@@ -256,7 +256,7 @@ function ProgrammesGridListingContent() {
                           </Link>
                           <Link
                             href={`/donate?cause=${programme.id}`}
-                            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[5px] border border-navy-700 text-navy-900 hover:bg-sky-50 hover:border-sky-600 font-display font-semibold text-sm transition-all"
+                            className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-navy-200 text-navy-900 hover:bg-sky-50 hover:border-sky-400 font-display font-semibold text-sm transition-all"
                           >
                             <Heart className="w-4 h-4 text-sky-600" aria-hidden="true" />
                             Donate to {programme.shortName}

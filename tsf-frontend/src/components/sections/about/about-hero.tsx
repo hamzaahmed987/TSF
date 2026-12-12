@@ -16,7 +16,6 @@ import { SmartImage } from "@/components/ui/smart-image";
 import { LANDING_IMAGES } from "@/lib/landing-images";
 import { CountUp } from "@/components/ui/count-up";
 import { Reveal } from "@/components/ui/reveal";
-import { cn } from "@/lib/utils";
 
 const TRUST_HIGHLIGHTS = [
   {
@@ -42,24 +41,11 @@ const TRUST_HIGHLIGHTS = [
 ] as const;
 
 function AboutHeroContent() {
-  const [mouseX, setMouseX] = React.useState(0);
-  const [mouseY, setMouseY] = React.useState(0);
-  const parallaxDepth = 0.06;
-
-  React.useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
-      setMouseX(e.clientX);
-      setMouseY(e.clientY);
-    };
-    window.addEventListener("mousemove", handleMove);
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, []);
-
   return (
     <div className="relative bg-white">
       {/* Full-Bleed Documentary About Hero */}
       <section
-        className="relative overflow-hidden bg-navy-900 pt-12 pb-36 sm:pt-16 sm:pb-40 lg:pt-20 lg:pb-44"
+        className="relative overflow-hidden bg-navy-900 pt-12 pb-32 sm:pt-16 sm:pb-36 lg:pt-20 lg:pb-40"
         aria-labelledby="about-hero-heading"
       >
         <div className="absolute inset-0 z-0" aria-hidden="true">
@@ -68,28 +54,25 @@ function AboutHeroContent() {
             fallbackSrc="/images/hero/DASTARKHWAAN.jpg"
             alt="Tarannum Saeed Foundation serving communities in Karachi"
             loading="eager"
-            className={cn(
-              "w-full h-full object-cover object-center scale-[1.02] transition-all duration-500 ease-out",
-              parallaxDepth > 0 && typeof window !== "undefined" && `transform translate3d(${(mouseX - window.innerWidth / 2) * parallaxDepth}px, ${(mouseY - window.innerHeight / 2) * parallaxDepth}px, 0)`
-            )}
+            className="w-full h-full object-cover object-center scale-[1.02]"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(6, 26, 46, 0.88) 0%, rgba(10, 37, 64, 0.86) 55%, rgba(6, 26, 46, 0.94) 100%)",
+                "linear-gradient(180deg, rgba(6, 24, 43, 0.88) 0%, rgba(10, 37, 64, 0.86) 55%, rgba(6, 24, 43, 0.94) 100%)",
             }}
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse at 50% 30%, rgba(74, 147, 199, 0.18) 0%, transparent 65%)",
+                "radial-gradient(ellipse at 50% 30%, rgba(49, 130, 206, 0.16) 0%, transparent 65%)",
             }}
           />
         </div>
 
-        <div className="relative z-10 max-w-[920px] mx-auto px-4 text-center space-y-5 animate-slide-up">
+        <div className="relative z-10 max-w-[920px] mx-auto px-4 sm:px-6 text-center space-y-5 animate-slide-up">
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
@@ -112,7 +95,7 @@ function AboutHeroContent() {
           {/* Headline */}
           <h1
             id="about-hero-heading"
-            className="font-display text-3xl sm:text-5xl lg:text-[48px] font-extrabold text-white leading-[1.14] tracking-tight"
+            className="font-display text-3xl sm:text-5xl lg:text-[46px] font-extrabold text-white leading-[1.14] tracking-tight"
           >
             Built on Dignity,{" "}
             <span className="text-sky-300">Transparency &amp; Real Impact</span>
@@ -125,21 +108,20 @@ function AboutHeroContent() {
             you every step with verifiable proof.
           </p>
 
-          {/* Floating Live Impact Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-sky-300/30 text-sky-200 font-display text-[11px] sm:text-xs font-semibold uppercase tracking-[0.15em]">
+          {/* Live Impact Badge */}
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-sky-300/30 text-sky-200 font-display text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em]">
             <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-300 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-sky-300" />
             </span>
-            <span>Live Impact: </span>
-            <CountUp target={312} suffix=" meals this month" className="font-mono text-base font-bold text-sky-300" />
+            <span>Live Impact:</span>
+            <CountUp target={312} suffix=" meals this month" className="font-mono text-sm font-bold text-sky-300" />
           </div>
 
           {/* Dual CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
             <Link
               href="/programmes"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-[6px] bg-sky-500 hover:bg-sky-400 text-white font-display font-bold text-sm sm:text-base shadow-lg shadow-sky-500/25 transition-all duration-300 hover:-translate-y-0.5 group"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-display font-semibold text-sm sm:text-base shadow-md transition-all duration-200 hover:-translate-y-0.5 group"
             >
               Explore Our Programmes
               <ArrowRight
@@ -149,7 +131,7 @@ function AboutHeroContent() {
             </Link>
             <Link
               href="/transparency"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-[6px] bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm sm:text-base transition-all duration-300 hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-display font-semibold text-sm sm:text-base transition-all duration-200"
             >
               <ShieldCheck className="w-4 h-4 text-sky-300" aria-hidden="true" />
               Public Transparency Ledger
@@ -158,13 +140,10 @@ function AboutHeroContent() {
         </div>
       </section>
 
-      {/* Overlapping Floating 4-Pillar Trust Summary Strip — Glass Cards */}
-      <div className="relative z-20 max-w-[1140px] mx-auto px-4 pb-8">
+      {/* Overlapping Floating 4-Pillar Trust Summary Strip */}
+      <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-6 pb-8">
         <div
-          className="bg-glass rounded-[18px] p-4 sm:p-5 shadow-glass-lg"
-          style={{
-            marginTop: "-82px",
-          }}
+          className="bg-white rounded-2xl border border-gray-200/90 p-4 sm:p-5 shadow-float-card -mt-[76px]"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {TRUST_HIGHLIGHTS.map((item, idx) => {
@@ -173,11 +152,11 @@ function AboutHeroContent() {
                 <Reveal
                   key={item.title}
                   variant="fade-up"
-                  delay={idx * 80}
+                  delay={idx * 65}
                   className="h-full"
                 >
-                  <div className="h-full flex items-center gap-3.5 p-3.5 rounded-xl bg-white/70 border border-white/50 hover:border-sky-300/60 transition-all duration-300">
-                    <div className="w-11 h-11 rounded-full bg-navy-900 text-sky-300 flex items-center justify-center shrink-0 shadow-xs group-hover:bg-sky-500 group-hover:text-navy-900 transition-colors duration-300">
+                  <div className="group h-full flex items-center gap-3.5 p-3.5 rounded-xl bg-surface border border-gray-200/80 hover:border-sky-300 hover:bg-white transition-all duration-200">
+                    <div className="w-11 h-11 rounded-full bg-navy-900 text-sky-300 flex items-center justify-center shrink-0 group-hover:bg-sky-500 group-hover:text-white transition-colors duration-200">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0">

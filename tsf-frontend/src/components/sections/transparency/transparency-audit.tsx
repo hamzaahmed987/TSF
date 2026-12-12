@@ -102,7 +102,7 @@ function TransparencyAuditContent() {
                       cx="50"
                       cy="50"
                       r={radius}
-                      stroke="#4A93C7"
+                      stroke="#3182CE"
                       strokeWidth={9}
                       fill="none"
                       strokeDasharray={circumference}

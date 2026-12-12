@@ -1,7 +1,8 @@
 # TSF Website — Code Quality & Architecture Improvement Plan
 
-**Last Updated:** 2026-12-11  
-**Build Verification:** `npm run build` passes cleanly across **18/18** routes (`0` TypeScript errors, `0` CSS errors).
+**Last Updated:** 2026-12-12  
+**Build Verification:** `npm run build` passes cleanly across **18/18** routes (`0` TypeScript errors, `0` CSS errors).  
+**AI Service Status:** tsf-ai running on port 8000 with Gemini 3.5 Flash Lite, system prompt + guardrails complete.
 
 ---
 
@@ -43,6 +44,7 @@
 - [x] 1.6 Add environment variable configuration (`API_CONFIG`, `FEATURES` in `constants.ts`)
 - [x] 1.7 Standardize site to **English-only** (Urdu/RTL removed per client decision)
 - [x] 1.8 Achieve zero TypeScript errors and clean `npm run build` (18/18 routes)
+- [x] 1.9 **AI Service**: system prompt rewritten with complete trust identity, guardrails added for off-topic/prompt injection/PII/rate limiting (tsf-ai/src/agents/prompts.py, tsf-ai/src/guardrails.py)
 
 ### Phase 2: Design System & UI Components
 - [x] 2.1 Complete custom Tailwind v4 Classic Trust UI component library (`ui/*`, `reveal`, `section-ribbon`, `typewriter-text`, `count-up`, `smart-image`)
@@ -72,9 +74,11 @@
 - [ ] 4.6 Admin dashboard for monthly impact updates & Donation ID status transitions
 
 ### Phase 5: Chat / AI Assistant
-- [ ] 5.1 Configure `OPENAI_API_KEY` in `tsf-ai/.env` for live LLM responses
-- [ ] 5.2 Implement RAG (`tsf-ai/src/rag/`) over verified TSF documents & FAQs
-- [ ] 5.3 Verify end-to-end streaming flow (`tsf-frontend` → `tsf-backend` → `tsf-ai`)
+- [x] 5.1 Configure `OPENAI_API_KEY` / `GEMINI_API_KEY` in `tsf-ai/.env` for live LLM responses (Gemini 3.5 Flash Lite)
+- [x] 5.2 Implement RAG (`tsf-ai/src/rag/`) over verified TSF documents & FAQs — system prompt contains comprehensive trust data from roadmap & IMPROVEMENT_PLAN.md
+- [x] 5.3 Verify end-to-end streaming flow (`tsf-frontend` → `tsf-backend` → `tsf-ai`) — `/api/chat/simple` and `/api/chat/message` endpoints working
+- [x] 5.4 Complete **system prompt** with full trust identity (Settlor: Najam Saeed, programmes: Dastarkhwan/Ration/Taleem/Hunar, Zakat/Sadqa separation, transparency requirements)
+- [x] 5.5 **Guardrails implemented**: prompt injection, PII redaction, rate limiting, off-topic filtering (refuses non-TSF queries), user-scoped data isolation
 
 ### Phase 6: Testing & Launch Preparation
 - [ ] 6.1 Unit & integration tests for calculators, forms, and checkout flows

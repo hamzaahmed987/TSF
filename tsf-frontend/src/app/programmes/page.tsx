@@ -59,7 +59,7 @@ export default function Programmes() {
               <div className="flex flex-wrap items-center justify-center gap-3.5 pt-2">
                 <Link
                   href="/donate"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[5px] bg-sky-500 hover:bg-sky-400 text-white font-display font-bold text-sm shadow-lg transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-display font-semibold text-sm shadow-md transition-all hover:-translate-y-0.5"
                 >
                   <Heart className="w-4 h-4 fill-white/30" aria-hidden="true" />
                   Donate Now
@@ -67,14 +67,14 @@ export default function Programmes() {
                 </Link>
                 <Link
                   href="/apply"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[5px] bg-white text-navy-900 hover:bg-sky-50 font-display font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-navy-900 hover:bg-sky-50 font-display font-semibold text-sm shadow-sm transition-all hover:-translate-y-0.5"
                 >
                   <ClipboardList className="w-4 h-4 text-sky-600" aria-hidden="true" />
                   Apply for Help
                 </Link>
                 <Link
                   href="/transparency"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[5px] border border-white/35 text-white hover:bg-white/10 font-display font-semibold text-sm transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-white/30 text-white hover:bg-white/10 font-display font-semibold text-sm transition-all"
                 >
                   View Transparency Ledger
                 </Link>

@@ -44,6 +44,16 @@ function HeaderInner() {
     setIsMenuOpen(false);
   }, [pathname]);
 
+  // Close mobile drawer on Escape
+  React.useEffect(() => {
+    if (!isMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
+
   const toggleMenu = () => setIsMenuOpen((prev) => !prev);
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -53,7 +63,7 @@ function HeaderInner() {
     <>
       {/* Row 1: Top Utility Bar — Desktop Only (hidden on mobile to eliminate double navbar) */}
       <div className="hidden lg:block bg-trust-bar text-white border-b border-white/10">
-        <div className="max-w-[1170px] mx-auto px-4 py-2 flex items-center justify-between gap-2 text-xs">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2 text-xs">
           {/* Left: Helpline + WhatsApp */}
           <div className="flex items-center gap-6">
             <a
@@ -108,36 +118,44 @@ function HeaderInner() {
       {/* Row 2: Sticky Single Main White Navbar */}
       <header
         className={cn(
-          "sticky top-0 z-[200] w-full bg-white/98 backdrop-blur-md border-b border-gray-200/80 transition-shadow duration-300",
+          "sticky top-0 z-[200] w-full bg-white/95 backdrop-blur-md border-b border-gray-200/85 transition-shadow duration-300",
           isScrolled ? "shadow-md" : "shadow-none"
         )}
         role="banner"
       >
-        <div className="max-w-[1170px] mx-auto px-3 sm:px-4 flex items-center justify-between h-[60px] lg:h-[82px]">
-          {/* Left: Compact inline logo on mobile; Signature Hanging Vertical Ribbon on Desktop */}
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 flex items-center justify-between h-[62px] lg:h-[78px]">
+          {/* Left: Compact inline logo on mobile/tablet; Signature Hanging Vertical Ribbon on Desktop */}
           <Link
             href="/"
-            className="relative z-30 flex items-center gap-2 lg:gap-2.5 h-full shrink-0 group focus:outline-none"
+            className="relative z-30 flex items-center gap-2.5 h-full shrink-0 group focus:outline-none"
             aria-label={`${APP_CONFIG.name} Home`}
           >
-            {/* Mobile compact inline logo (logo only, links to Home) */}
-            <div className="flex lg:hidden items-center">
+            {/* Mobile & Tablet compact inline logo */}
+            <div className="flex lg:hidden items-center gap-2.5">
               <Image
                 src="/images/logo/TSF-LOGO.png"
                 alt="Tarannum Saeed Foundation Logo"
                 width={64}
                 height={42}
-                className="h-10 w-auto object-contain"
+                className="h-10 w-auto object-contain shrink-0"
                 priority
               />
+              <div className="hidden sm:block leading-tight">
+                <span className="block font-display text-sm font-bold text-navy-900 tracking-tight">
+                  Tarannum Saeed
+                </span>
+                <span className="block font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-sky-600">
+                  Foundation
+                </span>
+              </div>
             </div>
 
-            {/* Desktop JDC-style hanging vertical logo ribbon (logo only, links to Home) */}
+            {/* Desktop JDC-style hanging vertical logo ribbon */}
             <div
               className="hidden lg:flex self-start hanging-logo-ribbon bg-white overflow-hidden px-2.5 items-center justify-center shrink-0 transition-[height] duration-300"
               style={{
                 width: "80px",
-                height: isScrolled ? "80px" : "94px",
+                height: isScrolled ? "76px" : "90px",
                 paddingTop: "4px",
                 paddingBottom: "8px",
               }}
@@ -147,7 +165,7 @@ function HeaderInner() {
                 alt="Tarannum Saeed Foundation Logo"
                 width={72}
                 height={48}
-                className="w-full h-auto object-contain transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                className="w-full h-auto object-contain transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                 priority
               />
             </div>
@@ -155,7 +173,7 @@ function HeaderInner() {
 
           {/* Center: Clean Horizontal Nav (Desktop) */}
           <nav
-            className="hidden lg:flex items-center gap-0.5 xl:gap-1"
+            className="hidden lg:flex items-center gap-1 xl:gap-2"
             role="navigation"
             aria-label="Main navigation"
           >
@@ -174,7 +192,7 @@ function HeaderInner() {
                     "nav-link-underline whitespace-nowrap shrink-0 px-3 py-2.5 font-display text-[14.5px] font-semibold transition-colors",
                     isActive
                       ? "text-navy-900"
-                      : "text-gray-800 hover:text-sky-600"
+                      : "text-gray-700 hover:text-sky-600"
                   )}
                 >
                   {item.label}
@@ -187,14 +205,14 @@ function HeaderInner() {
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <Link
               href="/donate"
-              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 px-4 xl:px-5 py-2.5 rounded-[4px] bg-navy-900 hover:bg-navy-700 text-white font-display font-bold text-sm tracking-wide shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 px-4 xl:px-5 py-2.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-display font-semibold text-sm tracking-wide shadow-sm hover:shadow-md transition-all duration-200"
             >
               <Heart className="w-3.5 h-3.5 text-sky-300 fill-sky-300 shrink-0" aria-hidden="true" />
               Donate
             </Link>
             <Link
               href="/sponsor-family"
-              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 px-4 py-2.5 rounded-[4px] bg-sky-500 hover:bg-sky-600 text-white font-display font-bold text-sm tracking-wide shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 px-4 py-2.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-display font-semibold text-sm tracking-wide shadow-sm hover:shadow-md transition-all duration-200"
             >
               <HandHeart className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               Sponsor Family
@@ -202,18 +220,18 @@ function HeaderInner() {
           </div>
 
           {/* Mobile Controls (Single clean row: compact Donate + Menu) */}
-          <div className="flex lg:hidden items-center gap-1.5">
+          <div className="flex lg:hidden items-center gap-2">
             <Link
               href="/donate"
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md bg-navy-900 text-white font-display font-bold text-xs shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-display font-semibold text-xs shadow-xs transition-colors"
             >
-              <Heart className="w-3 h-3 text-sky-300 fill-sky-300" aria-hidden="true" />
+              <Heart className="w-3.5 h-3.5 text-sky-300 fill-sky-300" aria-hidden="true" />
               Donate
             </Link>
             <button
               type="button"
               onClick={toggleMenu}
-              className="p-2 text-navy-900 rounded-md hover:bg-sky-50 transition-colors cursor-pointer"
+              className="w-10 h-10 flex items-center justify-center text-navy-900 rounded-lg border border-gray-200/80 hover:bg-sky-50 transition-colors cursor-pointer"
               aria-label="Toggle navigation menu"
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
@@ -227,13 +245,13 @@ function HeaderInner() {
         {isMenuOpen && (
           <div
             id="mobile-menu"
-            className="lg:hidden border-t border-gray-200 bg-white shadow-xl max-h-[calc(100dvh-60px)] overflow-y-auto animate-slide-down"
+            className="lg:hidden border-t border-gray-200 bg-white shadow-xl max-h-[calc(100dvh-62px)] overflow-y-auto animate-slide-down"
             role="navigation"
             aria-label="Mobile menu"
           >
-            <div className="px-4 py-4 space-y-4">
+            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-4 space-y-4">
               {/* Quick Helpline + WhatsApp Strip inside drawer */}
-              <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-sky-50 border border-sky-100 text-xs">
+              <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-sky-50 border border-sky-100 text-xs">
                 <a
                   href={`tel:${CONTACT.phoneRaw}`}
                   className="inline-flex items-center gap-1.5 font-mono font-bold text-navy-900"
@@ -265,7 +283,7 @@ function HeaderInner() {
                       href={item.href}
                       onClick={closeMenu}
                       className={cn(
-                        "py-2.5 px-1 font-display text-sm font-semibold flex items-center justify-between transition-colors",
+                        "py-3 px-1 font-display text-sm font-semibold flex items-center justify-between transition-colors",
                         isActive ? "text-sky-600" : "text-navy-900 hover:text-sky-600"
                       )}
                     >
@@ -299,7 +317,7 @@ function HeaderInner() {
                 <Link
                   href="/track"
                   onClick={closeMenu}
-                  className="font-semibold text-navy-900 hover:text-sky-600 inline-flex items-center gap-1.5"
+                  className="font-semibold text-navy-900 hover:text-sky-600 inline-flex items-center gap-1.5 py-1"
                 >
                   <SearchCheck className="w-4 h-4 text-sky-500" />
                   Track Donation
@@ -307,7 +325,7 @@ function HeaderInner() {
                 <Link
                   href="/contact"
                   onClick={closeMenu}
-                  className="font-semibold text-navy-900 hover:text-sky-600 inline-flex items-center gap-1.5"
+                  className="font-semibold text-navy-900 hover:text-sky-600 inline-flex items-center gap-1.5 py-1"
                 >
                   <Users className="w-4 h-4 text-sky-500" />
                   Volunteer / Help

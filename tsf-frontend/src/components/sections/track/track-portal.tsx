@@ -109,14 +109,9 @@ function TrackPortalInner() {
       </section>
 
       {/* Overlapping Search & Live Timeline Card */}
-      <section className="relative z-20 max-w-[860px] mx-auto px-4 pb-20">
+      <section className="relative z-20 max-w-[880px] mx-auto px-4 sm:px-6 pb-20">
         <div
-          className="bg-white rounded-[20px] border border-navy-100 p-6 sm:p-8 lg:p-10 space-y-6"
-          style={{
-            marginTop: "-88px",
-            boxShadow:
-              "0 14px 42px -6px rgba(10, 37, 64, 0.25), 0 4px 12px -2px rgba(10, 37, 64, 0.1)",
-          }}
+          className="bg-white rounded-2xl border border-gray-200/90 p-5 sm:p-8 lg:p-10 space-y-6 shadow-float-card -mt-[82px]"
         >
           <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
             <label htmlFor="track-donation-id" className="sr-only">
@@ -134,7 +129,7 @@ function TrackPortalInner() {
                 value={queryId}
                 onChange={(e) => setQueryId(e.target.value)}
                 placeholder="Enter Donation ID (e.g. TSF-20261211-AB12)"
-                className="w-full h-12 pl-11 pr-4 rounded-lg border-2 border-gray-200 font-mono text-sm font-bold text-navy-900 uppercase placeholder:normal-case placeholder:font-sans placeholder:font-normal focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                className="w-full h-12 pl-11 pr-4 rounded-lg border border-gray-300 font-mono text-sm font-bold text-navy-900 uppercase placeholder:normal-case placeholder:font-sans placeholder:font-normal focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
               />
             </div>
             <button

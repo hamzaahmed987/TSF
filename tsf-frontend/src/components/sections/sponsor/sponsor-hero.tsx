@@ -131,14 +131,9 @@ function SponsorHeroContent({ onQuickSelect }: SponsorHeroProps) {
       </section>
 
       {/* Saylani + JDC Fusion: Overlapping Interactive Quick-Sponsor Bar */}
-      <div className="relative z-20 max-w-[1140px] mx-auto px-4 pb-10">
+      <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-6 pb-10">
         <div
-          className="bg-white rounded-[20px] border border-navy-100/90 p-5 sm:p-7"
-          style={{
-            marginTop: "-104px",
-            boxShadow:
-              "0 14px 40px -6px rgba(10, 37, 64, 0.26), 0 4px 12px -2px rgba(10, 37, 64, 0.12)",
-          }}
+          className="bg-white rounded-2xl border border-gray-200/90 p-5 sm:p-7 shadow-float-card -mt-[92px]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             {/* 1. Family Count Stepper (3 cols) */}
@@ -179,7 +174,7 @@ function SponsorHeroContent({ onQuickSelect }: SponsorHeroProps) {
               <span className="block font-display text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-2">
                 Sponsorship Duration
               </span>
-              <div className="grid grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 {DURATION_OPTIONS.map((opt) => {
                   const active = months === opt.months;
                   return (

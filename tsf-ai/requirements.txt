@@ -1,9 +1,11 @@
-# AI Service Dependencies (TSF Platform)
 
 fastapi==0.115.0
 uvicorn==0.32.1
-pydantic-settings==2.4.0
+pydantic-settings==2.5.2
 python-jose[cryptography]==3.3.0
 python-dotenv==1.0.1
 structlog==24.4.0
 openai-agents==0.0.15
+httpx==0.27.2
+slowapi==0.1.9
+sse-starlette==2.1.3
